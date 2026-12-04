@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="BATERÍAS / CAKES">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#FF5A1F" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#141418" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="1"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#141418"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <rect x="330" y="255" width="140" height="95" rx="8" stroke="#FAFAFA" stroke-opacity="0.55" stroke-width="3" fill="#1C1C22"/>
+    <line x1="365" y1="255" x2="365" y2="350" stroke="#FAFAFA" stroke-opacity="0.2" stroke-width="2"/>
+    <line x1="400" y1="255" x2="400" y2="350" stroke="#FAFAFA" stroke-opacity="0.2" stroke-width="2"/>
+    <line x1="435" y1="255" x2="435" y2="350" stroke="#FAFAFA" stroke-opacity="0.2" stroke-width="2"/>
+    <line x1="348" y1="245" x2="335" y2="175" stroke="#FF5A1F" stroke-width="3"/>
+    <line x1="382" y1="245" x2="380" y2="155" stroke="#FACC15" stroke-width="3"/>
+    <line x1="418" y1="245" x2="420" y2="155" stroke="#FACC15" stroke-width="3"/>
+    <line x1="452" y1="245" x2="465" y2="175" stroke="#FF5A1F" stroke-width="3"/>
+    <circle cx="335" cy="170" r="5" fill="#FF5A1F"/>
+    <circle cx="380" cy="150" r="5" fill="#FACC15"/>
+    <circle cx="420" cy="150" r="5" fill="#FACC15"/>
+    <circle cx="465" cy="170" r="5" fill="#FF5A1F"/>
+  </g>
+  <text x="400" y="455" text-anchor="middle" fill="#FAFAFA" fill-opacity="0.72" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="3">BATERÍAS / CAKES</text>
+  <text x="400" y="488" text-anchor="middle" fill="#A1A1AA" fill-opacity="0.7" font-family="ui-monospace, monospace" font-size="14" letter-spacing="1">800 × 600 px · .webp recomendado</text>
+</svg>

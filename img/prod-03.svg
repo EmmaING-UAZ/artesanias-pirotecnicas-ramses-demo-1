@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="JUGUETERÍA INFANTIL">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#FF5A1F" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#141418" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="1"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#141418"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <g stroke-linecap="round" fill="none">
+    <polygon points="365,365 435,365 420,290 380,290" stroke="#FAFAFA" stroke-opacity="0.6" stroke-width="3" fill="#1C1C22"/>
+    <path d="M400 285 C395 235, 340 205, 315 170" stroke="#FF5A1F" stroke-width="3" stroke-dasharray="6 8"/>
+    <path d="M400 285 C405 235, 460 205, 485 170" stroke="#FF5A1F" stroke-width="3" stroke-dasharray="6 8"/>
+    <path d="M400 285 C400 225, 400 185, 400 145" stroke="#FACC15" stroke-width="3.5"/>
+    <circle cx="345" cy="185" r="4" fill="#FACC15"/>
+    <circle cx="455" cy="185" r="4" fill="#FACC15"/>
+    <circle cx="400" cy="145" r="5" fill="#FF5A1F"/>
+  </g>
+  <text x="400" y="455" text-anchor="middle" fill="#FAFAFA" fill-opacity="0.72" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="3">JUGUETERÍA INFANTIL</text>
+  <text x="400" y="488" text-anchor="middle" fill="#A1A1AA" fill-opacity="0.7" font-family="ui-monospace, monospace" font-size="14" letter-spacing="1">800 × 600 px · .webp recomendado</text>
+</svg>

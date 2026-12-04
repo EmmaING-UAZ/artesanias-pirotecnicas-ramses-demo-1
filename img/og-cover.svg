@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Portada Open Graph">
+  <defs>
+    <radialGradient id="og" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FF5A1F" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#09090B"/>
+  <rect width="1200" height="630" fill="url(#og)"/>
+  <g transform="translate(200, 15)">
+    <g stroke="#FF5A1F" stroke-width="3" fill="none" stroke-linecap="round">
+    <line x1="400" y1="160" x2="400" y2="230"/>
+    <line x1="400" y1="310" x2="400" y2="380"/>
+    <line x1="290" y1="270" x2="360" y2="270"/>
+    <line x1="440" y1="270" x2="510" y2="270"/>
+    <line x1="322" y1="192" x2="372" y2="242"/>
+    <line x1="428" y1="298" x2="478" y2="348"/>
+    <line x1="478" y1="192" x2="428" y2="242"/>
+    <line x1="372" y1="298" x2="322" y2="348"/>
+    <circle cx="400" cy="270" r="14" stroke="#FACC15" fill="#FACC15" fill-opacity="0.25"/>
+  </g>
+  </g>
+  <text x="600" y="470" text-anchor="middle" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="4">CATÁLOGO DE PIROTECNIA</text>
+  <text x="600" y="512" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="18">1200 × 630 px · og-cover.webp recomendado</text>
+</svg>
