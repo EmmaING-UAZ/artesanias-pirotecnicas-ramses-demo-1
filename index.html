@@ -103,7 +103,6 @@
       <nav class="header-nav" aria-label="Navegación principal">
         <a href="#catalogo">Catálogo</a>
         <a href="#paquetes">Paquetes</a>
-        <a href="#eventos">Eventos</a>
         <a href="#ubicacion">Ubicación</a>
       </nav>
 
@@ -167,8 +166,7 @@
 
         <div class="hero-cta">
           <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
-          <a href="#eventos" class="btn btn-secondary">Cotizar Evento / Castillo</a>
-        </div>
+          </div>
       </div>
     </section>
 
@@ -259,126 +257,7 @@
          6. CASTILLOS Y EVENTOS (.optional)
          NOTA PARA CLONACIÓN: Si el negocio SOLO vende juguetería al menudeo o
          mayoreo y NO realiza quemas ni eventos, agrega el atributo `hidden` a
-         esta etiqueta <section> (ejemplo: <section id="eventos" class="section optional" hidden ...>).
-         ========================================================================= -->
-    <section id="eventos" class="section optional events-section" aria-labelledby="eventos-title">
-      <div class="container">
-        <div class="events-layout">
-          <div class="events-info">
-            <span class="eyebrow">ESPECTÁCULOS A MEDIDA</span>
-            <h2 id="eventos-title" class="section-title">Castillos y Eventos Especiales</h2>
-            <p class="section-lead">
-              Diseñamos montajes seguros y sincronizados para bodas, XV años, fiestas patronales y eventos corporativos.
-            </p>
-
-            <div class="events-media">
-              <!-- Reemplazar ./img/events-show.svg por ./img/events-show.webp (800x600 px) -->
-              <img
-                src="./img/events-show.svg"
-                alt="Espectáculo pirotécnico y castillo tradicional"
-                width="800"
-                height="600"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-
-            <ul class="services-list">
-              <li class="service-item">
-                <span class="service-dot" aria-hidden="true"></span>
-                <div>
-                  <strong>Castillos tradicionales</strong>
-                  <span>Estructuras artesanales y portadas luminosas para fiestas patronales.</span>
-                </div>
-              </li>
-              <li class="service-item">
-                <span class="service-dot" aria-hidden="true"></span>
-                <div>
-                  <strong>Pirotecnia fría (Bodas / XV años)</strong>
-                  <span>Chisperos sin humo ni olor fuerte para vals, entrada o pista de baile.</span>
-                </div>
-              </li>
-              <li class="service-item">
-                <span class="service-dot" aria-hidden="true"></span>
-                <div>
-                  <strong>Shows aéreos</strong>
-                  <span>Baterías profesionales y bombas de apertura y gran final.</span>
-                </div>
-              </li>
-              <li class="service-item">
-                <span class="service-dot" aria-hidden="true"></span>
-                <div>
-                  <strong>Toritos y quemas tradicionales</strong>
-                  <span>Armazones tradicionales listos para festividades y ferias.</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <div class="events-form-card">
-            <h3 class="card-heading">Cotizador Rápido de Eventos</h3>
-            <p class="muted">
-              Envíanos los datos básicos de tu evento y te respondemos directo por WhatsApp con disponibilidad y opciones.
-            </p>
-
-            <form id="event-quote-form" class="quote-form" novalidate>
-              <div class="form-field">
-                <label for="event-type">Tipo de evento</label>
-                <select id="event-type" name="eventType" required>
-                  <option value="Boda / XV Años (Pirotecnia fría)">Boda / XV Años (Pirotecnia fría)</option>
-                  <option value="Fiesta Patronal / Castillo">Fiesta Patronal / Castillo</option>
-                  <option value="Show Aéreo / Feria">Show Aéreo / Feria</option>
-                  <option value="Evento Privado / Posada">Evento Privado / Posada</option>
-                  <option value="Torito / Quema tradicional">Torito / Quema tradicional</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <label for="event-date">Fecha aproximada</label>
-                <input type="date" id="event-date" name="eventDate" required />
-              </div>
-
-              <div class="form-field">
-                <label for="event-city">Ciudad / Municipio</label>
-                <input
-                  type="text"
-                  id="event-city"
-                  name="eventCity"
-                  placeholder="Ej. Ciudad de México, CDMX"
-                  required
-                />
-              </div>
-
-              <div class="form-field">
-                <label for="event-name">Tu nombre</label>
-                <input
-                  type="text"
-                  id="event-name"
-                  name="eventName"
-                  placeholder="Nombre o comité organizador"
-                  required
-                />
-              </div>
-
-              <p id="event-form-error" class="form-error" role="alert" hidden></p>
-
-              <button type="submit" class="btn btn-primary btn-full">
-                Cotizar evento por WhatsApp →
-              </button>
-
-              <div id="event-quote-result" class="quote-result" hidden>
-                <p>Cotización lista para enviar:</p>
-                <a id="event-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-full">
-                  Abrir WhatsApp con mi cotización
-                </a>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
+         esta etiqueta <section> (ejemplo: <!-- =========================================================================
          7. SEGURIDAD Y USO RESPONSABLE
          ========================================================================= -->
     <section id="seguridad" class="section safety-section" aria-labelledby="seguridad-title">
@@ -442,32 +321,10 @@
             </dl>
 
             <div class="location-actions">
-              <a
-                id="maps-external-link"
-                href="https://maps.google.com/?q=Artesanias+Pirotecnicas+Ramses"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-              >
-                Abrir en Google Maps
-              </a>
-            </div>
+              </div>
           </div>
 
-          <div class="map-shell" id="map-container">
-            <div class="map-placeholder" id="map-placeholder">
-              <div class="map-placeholder-content">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M12 21C12 21 19 14.5 19 9.5C19 5.63 15.87 2.5 12 2.5C8.13 2.5 5 5.63 5 9.5C5 14.5 12 21 12 21Z" stroke="#FF5A1F" stroke-width="2"/>
-                  <circle cx="12" cy="9.5" r="2.5" stroke="#FACC15" stroke-width="2"/>
-                </svg>
-                <h3>Mapa interactivo en modo nocturno</h3>
-                <p class="muted" data-store-address-short>Local 260 y Local 285</p>
-                <button type="button" id="load-map-btn" class="btn btn-secondary">
-                  Cargar mapa interactivo
-                </button>
-              </div>
-            </div>
+          
           </div>
         </div>
       </div>
@@ -487,7 +344,6 @@
       <nav class="footer-links" aria-label="Enlaces rápidos">
         <a href="#catalogo">Catálogo</a>
         <a href="#paquetes">Paquetes</a>
-        <a href="#eventos">Eventos</a>
         <a href="#seguridad">Seguridad</a>
         <a href="#ubicacion">Ubicación</a>
       </nav>
