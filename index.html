@@ -3,12 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0B0F19" />
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%231E3A8A' stroke='%23F5C518' stroke-width='1.5'/%3E%3Cpath d='M12 3V7M12 17V21M3 12H7M17 12H21M5.6 5.6L8.5 8.5M15.54 15.54L19.07 19.07M19.07 4.93L15.54 8.46M8.46 15.54L4.93 19.07' stroke='%23F5C518' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='2.5' fill='%23F5C518'/%3E%3C/svg%3E"
-  />
+  <meta name="theme-color" content="#0E0B1A" />
+  <link rel="icon" type="image/webp" href="./img/logo-ramses-emblem.webp" />
 
   <title>Artesanías Pirotécnicas RAMSES | Locales 260 y 285 — San Pablito, Tultepec</title>
   <meta
@@ -26,7 +22,7 @@
     content="Extenso Surtido en Juguetería Pirotécnica y Efectos Especiales Mayoreo y Menudeo. Locales 260 y 285 en Mercado San Pablito, Tultepec, Estado de México."
   />
   <meta property="og:url" content="https://pirotecniaramses.com/" />
-  <meta property="og:image" content="https://pirotecniaramses.com/img/prod-01.webp" />
+  <meta property="og:image" content="https://pirotecniaramses.com/img/logo-ramses-banner.webp" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,7 +38,7 @@
     "name": "Artesanías Pirotécnicas RAMSES",
     "description": "Extenso Surtido en Juguetería Pirotécnica y Efectos Especiales Mayoreo y Menudeo en Mercado de Artesanías Pirotécnicas San Pablito, Tultepec, Estado de México.",
     "url": "https://pirotecniaramses.com/",
-    "image": "https://pirotecniaramses.com/img/prod-01.webp",
+    "image": "https://pirotecniaramses.com/img/logo-ramses-banner.webp",
     "telephone": "+52 55 4613-4206",
     "priceRange": "$$",
     "address": {
@@ -54,16 +50,11 @@
       "addressCountry": "MX"
     },
     "openingHours": "Mo-Su 09:00-20:00",
-    "hasMap": "https://www.google.com/maps/search/?api=1&query=Mercado+de+Artesanias+Pirotecnicas+San+Pablito+Tultepec+Estado+de+Mexico",
+    "hasMap": "https://www.google.com/maps?q=19.6695992,-99.1265345&z=17&hl=es",
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "19.6714",
-      "longitude": "-99.1194"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "128"
+      "latitude": "19.6695992",
+      "longitude": "-99.1265345"
     }
   }
   </script>
@@ -80,12 +71,16 @@
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Artesanías Pirotécnicas RAMSES — Inicio">
         <img
-          src="./img/logo-ramses.svg"
-          alt="Artesanías Pirotécnicas RAMSES"
-          class="brand-logo"
-          width="210"
+          src="./img/logo-ramses-emblem.webp"
+          alt="Emblema Artesanías Pirotécnicas RAMSES"
+          class="brand-emblem"
+          width="42"
           height="42"
         />
+        <span class="brand-text">
+          <span class="brand-sub">Artesanías Pirotécnicas</span>
+          <strong class="brand-main" data-store-name>RAMSES</strong>
+        </span>
       </a>
 
       <nav class="header-nav" aria-label="Navegación principal">
@@ -136,34 +131,33 @@
     <!-- 2. HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <div class="hero-brand-wrap">
+      <div class="container hero-showcase">
+        <div class="hero-inner">
+          <div class="hero-meta">
+            <span class="pill-badge">LOCALES 260 Y 285 · MAYOREO Y MENUDEO</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">Extenso Surtido en Juguetería Pirotécnica y Efectos Especiales</h1>
+          <p class="hero-subtitle">
+            Encuéntranos en el <strong data-store-city>Mercado de Artesanías Pirotécnicas San Pablito, Tultepec, Estado de México</strong> (Locales 260 y 285).
+            Explora los 130 artículos del catálogo, arma tu pedido por pieza o paquete y envíalo directo por WhatsApp.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#catalogo" class="btn btn-primary">Explorar Catálogo Completo</a>
+            <a href="https://wa.me/525546134206?text=Hola%20Artesan%C3%ADas%20Pirot%C3%A9cnicas%20RAMSES,%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.85 16.03C17.61 16.71 16.43 17.34 15.86 17.42C15.35 17.5 14.7 17.53 13.99 17.3C13.55 17.16 12.99 16.97 12.27 16.66C9.24 15.35 7.26 12.3 7.11 12.1C6.96 11.9 5.88 10.47 5.88 8.99C5.88 7.51 6.65 6.78 6.92 6.48C7.19 6.18 7.51 6.1 7.71 6.1C7.9 6.1 8.1 6.11 8.27 6.12C8.45 6.13 8.69 6.05 8.93 6.63C9.17 7.22 9.76 8.66 9.83 8.81C9.91 8.96 9.96 9.13 9.86 9.33C9.76 9.53 9.71 9.65 9.56 9.83C9.41 10 9.25 10.22 9.11 10.35C8.96 10.5 8.81 10.66 8.98 10.95C9.15 11.24 9.74 12.2 10.61 12.97C11.73 13.97 12.67 14.28 12.97 14.43C13.27 14.58 13.44 14.55 13.62 14.35C13.8 14.15 14.38 13.46 14.58 13.16C14.78 12.86 14.98 12.91 15.26 13.01C15.54 13.11 17.02 13.84 17.32 13.99C17.62 14.14 17.82 14.21 17.89 14.34C17.97 14.47 17.97 15.35 17.85 16.03Z"/></svg> Pedir por WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="hero-logo-frame">
           <img
-            src="./img/logo-ramses.svg"
-            alt="Emblema Artesanías Pirotécnicas RAMSES"
-            class="hero-brand-logo"
-            width="230"
-            height="48"
+            src="./img/logo-ramses-banner.webp"
+            alt="Logo oficial Artesanías Pirotécnicas RAMSES — Mercado de San Pablito Local 260 y 285"
+            class="hero-logo-banner"
+            width="1024"
+            height="558"
+            fetchpriority="high"
           />
-        </div>
-
-        <div class="hero-meta">
-          <span class="pill-badge">LOCALES 260 Y 285 · MAYOREO Y MENUDEO</span>
-          <span class="hero-rating" aria-label="Calificación del negocio">
-            ★ <strong data-store-rating>4.9</strong>
-            <span class="muted">(<span data-store-reviews>128</span> reseñas)</span>
-          </span>
-        </div>
-
-        <h1 id="hero-title" class="hero-title">Extenso Surtido en Juguetería Pirotécnica y Efectos Especiales</h1>
-        <p class="hero-subtitle">
-          Encuéntranos en el <strong data-store-city>Mercado de Artesanías Pirotécnicas San Pablito, Tultepec, Estado de México</strong> (Locales 260 y 285).
-          Explora los 52 artículos del catálogo, arma tu pedido por pieza o paquete y envíalo directo por WhatsApp.
-        </p>
-
-        <div class="hero-cta">
-          <a href="#catalogo" class="btn btn-primary">Explorar Catálogo Completo</a>
-          <a href="#ubicacion" class="btn btn-secondary">Ver Locales y Google Maps</a>
         </div>
       </div>
     </section>
@@ -288,13 +282,13 @@
                 <span class="local-badge">Local 260</span>
                 <strong>Artesanías Pirotécnicas RAMSES</strong>
                 <span>Mercado San Pablito, Tultepec, Edo. de Méx.</span>
-                <a href="https://wa.me/525546134206?text=Hola%20Artesan%C3%ADas%20Pirot%C3%A9cnicas%20RAMSES,%20quiero%20hacer%20un%20pedido%20en%20Local%20260" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Pedir por WhatsApp · 55 4613-4206</a>
+                <a href="https://wa.me/525546134206?text=Hola%20Artesan%C3%ADas%20Pirot%C3%A9cnicas%20RAMSES,%20quiero%20hacer%20un%20pedido%20en%20Local%20260" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.85 16.03C17.61 16.71 16.43 17.34 15.86 17.42C15.35 17.5 14.7 17.53 13.99 17.3C13.55 17.16 12.99 16.97 12.27 16.66C9.24 15.35 7.26 12.3 7.11 12.1C6.96 11.9 5.88 10.47 5.88 8.99C5.88 7.51 6.65 6.78 6.92 6.48C7.19 6.18 7.51 6.1 7.71 6.1C7.9 6.1 8.1 6.11 8.27 6.12C8.45 6.13 8.69 6.05 8.93 6.63C9.17 7.22 9.76 8.66 9.83 8.81C9.91 8.96 9.96 9.13 9.86 9.33C9.76 9.53 9.71 9.65 9.56 9.83C9.41 10 9.25 10.22 9.11 10.35C8.96 10.5 8.81 10.66 8.98 10.95C9.15 11.24 9.74 12.2 10.61 12.97C11.73 13.97 12.67 14.28 12.97 14.43C13.27 14.58 13.44 14.55 13.62 14.35C13.8 14.15 14.38 13.46 14.58 13.16C14.78 12.86 14.98 12.91 15.26 13.01C15.54 13.11 17.02 13.84 17.32 13.99C17.62 14.14 17.82 14.21 17.89 14.34C17.97 14.47 17.97 15.35 17.85 16.03Z"/></svg> 55 4613-4206</a>
               </div>
               <div class="local-card-mini">
                 <span class="local-badge">Local 285</span>
                 <strong>Artesanías Pirotécnicas RAMSES</strong>
                 <span>Mercado San Pablito, Tultepec, Edo. de Méx.</span>
-                <a href="https://wa.me/525546134206?text=Hola%20Artesan%C3%ADas%20Pirot%C3%A9cnicas%20RAMSES,%20quiero%20hacer%20un%20pedido%20en%20Local%20285" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Pedir por WhatsApp · 55 4613-4206</a>
+                <a href="https://wa.me/525546134206?text=Hola%20Artesan%C3%ADas%20Pirot%C3%A9cnicas%20RAMSES,%20quiero%20hacer%20un%20pedido%20en%20Local%20285" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.85 16.03C17.61 16.71 16.43 17.34 15.86 17.42C15.35 17.5 14.7 17.53 13.99 17.3C13.55 17.16 12.99 16.97 12.27 16.66C9.24 15.35 7.26 12.3 7.11 12.1C6.96 11.9 5.88 10.47 5.88 8.99C5.88 7.51 6.65 6.78 6.92 6.48C7.19 6.18 7.51 6.1 7.71 6.1C7.9 6.1 8.1 6.11 8.27 6.12C8.45 6.13 8.69 6.05 8.93 6.63C9.17 7.22 9.76 8.66 9.83 8.81C9.91 8.96 9.96 9.13 9.86 9.33C9.76 9.53 9.71 9.65 9.56 9.83C9.41 10 9.25 10.22 9.11 10.35C8.96 10.5 8.81 10.66 8.98 10.95C9.15 11.24 9.74 12.2 10.61 12.97C11.73 13.97 12.67 14.28 12.97 14.43C13.27 14.58 13.44 14.55 13.62 14.35C13.8 14.15 14.38 13.46 14.58 13.16C14.78 12.86 14.98 12.91 15.26 13.01C15.54 13.11 17.02 13.84 17.32 13.99C17.62 14.14 17.82 14.21 17.89 14.34C17.97 14.47 17.97 15.35 17.85 16.03Z"/></svg> 55 4613-4206</a>
               </div>
             </div>
 
@@ -314,19 +308,15 @@
               <div>
                 <dt>WhatsApp de pedidos</dt>
                 <dd>
-                  <a href="https://wa.me/525546134206?text=Hola%20Artesan%C3%ADas%20Pirot%C3%A9cnicas%20RAMSES,%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp · 55 4613-4206</a>
+                  <a href="https://wa.me/525546134206?text=Hola%20Artesan%C3%ADas%20Pirot%C3%A9cnicas%20RAMSES,%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.85 16.03C17.61 16.71 16.43 17.34 15.86 17.42C15.35 17.5 14.7 17.53 13.99 17.3C13.55 17.16 12.99 16.97 12.27 16.66C9.24 15.35 7.26 12.3 7.11 12.1C6.96 11.9 5.88 10.47 5.88 8.99C5.88 7.51 6.65 6.78 6.92 6.48C7.19 6.18 7.51 6.1 7.71 6.1C7.9 6.1 8.1 6.11 8.27 6.12C8.45 6.13 8.69 6.05 8.93 6.63C9.17 7.22 9.76 8.66 9.83 8.81C9.91 8.96 9.96 9.13 9.86 9.33C9.76 9.53 9.71 9.65 9.56 9.83C9.41 10 9.25 10.22 9.11 10.35C8.96 10.5 8.81 10.66 8.98 10.95C9.15 11.24 9.74 12.2 10.61 12.97C11.73 13.97 12.67 14.28 12.97 14.43C13.27 14.58 13.44 14.55 13.62 14.35C13.8 14.15 14.38 13.46 14.58 13.16C14.78 12.86 14.98 12.91 15.26 13.01C15.54 13.11 17.02 13.84 17.32 13.99C17.62 14.14 17.82 14.21 17.89 14.34C17.97 14.47 17.97 15.35 17.85 16.03Z"/></svg> 55 4613-4206</a>
                 </dd>
-              </div>
-              <div>
-                <dt>Reputación local</dt>
-                <dd>★ <span data-store-rating>4.9</span> (<span data-store-reviews>128</span> reseñas verificadas)</dd>
               </div>
             </dl>
 
             <div class="location-actions">
               <a
                 id="maps-external-link"
-                href="https://www.google.com/maps/search/?api=1&query=Mercado+de+Artesanias+Pirotecnicas+San+Pablito+Tultepec+Estado+de+Mexico"
+                href="https://www.google.com/maps?q=19.6695992,-99.1265345&z=17&hl=es"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-primary"
@@ -339,7 +329,7 @@
                 rel="noopener noreferrer"
                 class="btn btn-whatsapp"
               >
-                Pedir por WhatsApp · 55 4613-4206
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.85 16.03C17.61 16.71 16.43 17.34 15.86 17.42C15.35 17.5 14.7 17.53 13.99 17.3C13.55 17.16 12.99 16.97 12.27 16.66C9.24 15.35 7.26 12.3 7.11 12.1C6.96 11.9 5.88 10.47 5.88 8.99C5.88 7.51 6.65 6.78 6.92 6.48C7.19 6.18 7.51 6.1 7.71 6.1C7.9 6.1 8.1 6.11 8.27 6.12C8.45 6.13 8.69 6.05 8.93 6.63C9.17 7.22 9.76 8.66 9.83 8.81C9.91 8.96 9.96 9.13 9.86 9.33C9.76 9.53 9.71 9.65 9.56 9.83C9.41 10 9.25 10.22 9.11 10.35C8.96 10.5 8.81 10.66 8.98 10.95C9.15 11.24 9.74 12.2 10.61 12.97C11.73 13.97 12.67 14.28 12.97 14.43C13.27 14.58 13.44 14.55 13.62 14.35C13.8 14.15 14.38 13.46 14.58 13.16C14.78 12.86 14.98 12.91 15.26 13.01C15.54 13.11 17.02 13.84 17.32 13.99C17.62 14.14 17.82 14.21 17.89 14.34C17.97 14.47 17.97 15.35 17.85 16.03Z"/></svg> Pedir por WhatsApp · 55 4613-4206
               </a>
             </div>
           </div>
@@ -348,8 +338,8 @@
             <div class="map-placeholder" id="map-placeholder">
               <div class="map-placeholder-content">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M12 21C12 21 19 14.5 19 9.5C19 5.63 15.87 2.5 12 2.5C8.13 2.5 5 5.63 5 9.5C5 14.5 12 21 12 21Z" stroke="#2563EB" stroke-width="2"/>
-                  <circle cx="12" cy="9.5" r="2.5" stroke="#F5C518" stroke-width="2"/>
+                  <path d="M12 21C12 21 19 14.5 19 9.5C19 5.63 15.87 2.5 12 2.5C8.13 2.5 5 5.63 5 9.5C5 14.5 12 21 12 21Z" stroke="#F97316" stroke-width="2"/>
+                  <circle cx="12" cy="9.5" r="2.5" stroke="#FACC15" stroke-width="2"/>
                 </svg>
                 <h3>Locales 260 y 285 — Google Maps</h3>
                 <p class="muted" data-store-address-short>Mercado de Artesanías Pirotécnicas San Pablito, Tultepec, Estado de México</p>
@@ -368,13 +358,18 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img
-          src="./img/logo-ramses.svg"
-          alt="Artesanías Pirotécnicas RAMSES"
-          class="brand-logo footer-logo"
-          width="220"
-          height="46"
-        />
+        <div class="footer-brand-row">
+          <img
+            src="./img/logo-ramses-emblem.webp"
+            alt="Artesanías Pirotécnicas RAMSES"
+            class="footer-emblem"
+            width="48"
+            height="48"
+          />
+          <div>
+            <strong>Artesanías Pirotécnicas RAMSES</strong>
+          </div>
+        </div>
         <p class="muted">Locales 260 y 285 · Mercado de Artesanías Pirotécnicas San Pablito, Tultepec, Estado de México · Pedidos WhatsApp: 55 4613-4206</p>
       </div>
 
@@ -386,7 +381,7 @@
       </nav>
 
       <p class="footer-copy muted">
-        © <span id="current-year"></span> <span data-store-name>Artesanías Pirotécnicas RAMSES</span>. Venta sujeta a disponibilidad y normativa local vigente.
+        © <span id="current-year"></span> Artesanías Pirotécnicas RAMSES. Venta sujeta a disponibilidad y normativa local vigente.
       </p>
     </div>
   </footer>
@@ -468,7 +463,7 @@
         rel="noopener noreferrer"
         class="btn btn-whatsapp btn-full"
       >
-        Enviar pedido por WhatsApp
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.85 16.03C17.61 16.71 16.43 17.34 15.86 17.42C15.35 17.5 14.7 17.53 13.99 17.3C13.55 17.16 12.99 16.97 12.27 16.66C9.24 15.35 7.26 12.3 7.11 12.1C6.96 11.9 5.88 10.47 5.88 8.99C5.88 7.51 6.65 6.78 6.92 6.48C7.19 6.18 7.51 6.1 7.71 6.1C7.9 6.1 8.1 6.11 8.27 6.12C8.45 6.13 8.69 6.05 8.93 6.63C9.17 7.22 9.76 8.66 9.83 8.81C9.91 8.96 9.96 9.13 9.86 9.33C9.76 9.53 9.71 9.65 9.56 9.83C9.41 10 9.25 10.22 9.11 10.35C8.96 10.5 8.81 10.66 8.98 10.95C9.15 11.24 9.74 12.2 10.61 12.97C11.73 13.97 12.67 14.28 12.97 14.43C13.27 14.58 13.44 14.55 13.62 14.35C13.8 14.15 14.38 13.46 14.58 13.16C14.78 12.86 14.98 12.91 15.26 13.01C15.54 13.11 17.02 13.84 17.32 13.99C17.62 14.14 17.82 14.21 17.89 14.34C17.97 14.47 17.97 15.35 17.85 16.03Z"/></svg> Enviar pedido por WhatsApp
       </a>
     </div>
   </aside>

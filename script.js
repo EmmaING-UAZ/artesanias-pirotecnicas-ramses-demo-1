@@ -8,745 +8,1850 @@ const STORE = {
   hours: 'Lun–Dom 9:00–20:00',
   rating: '4.9',
   reviews: '128',
-  mapsEmbedUrl: 'https://maps.google.com/maps?q=Mercado+de+Artesanias+Pirotecnicas+San+Pablito+Tultepec+Estado+de+Mexico&t=&z=16&ie=UTF8&iwloc=&output=embed',
-  mapsLink: 'https://www.google.com/maps/search/?api=1&query=Mercado+de+Artesanias+Pirotecnicas+San+Pablito+Tultepec+Estado+de+Mexico',
+  mapsEmbedUrl: 'https://maps.google.com/maps?q=19.6695992,-99.1265345&z=17&hl=es&output=embed',
+  mapsLink: 'https://www.google.com/maps?q=19.6695992,-99.1265345&z=17&hl=es',
   currency: 'MXN'
 };
 
 /* 2. CATÁLOGO DE PRODUCTOS (REEMPLAZA ./img/*.svg POR .webp REALES 800x600) */
-const PRODUCTS = [
+/* 1B. CONEXIÓN CON GOOGLE SHEETS (SIN BASE DE DATOS)
+   Pega el ID de tu hoja entre comillas en spreadsheetId para activar la edición en vivo.
+   Mientras esté vacío (''), se usa el catálogo estático incluido abajo como respaldo. */
+const SHEET_CONFIG = {
+  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyU7LcOxDAnUNojChtDerlPPlbDl-kwiyqkUTbYgnr1SpQt3_EBMUTxj5c9qDNXfQaR/exec',
+  spreadsheetId: '',
+  productsSheetName: 'Productos',
+  combosSheetName: 'Paquetes',
+  cacheKey: 'ramses_sheet_cache_v2',
+  cacheTtlMs: 2 * 60 * 1000
+};
+
+let PRODUCTS = [
   {
-    "id": "prod-01",
-    "name": "Luces de Estrellas El Universo",
+    "id": "elo-001",
+    "name": "Abejas sencillas",
     "category": "Juguetería Infantil",
-    "badge": "Infantil · Luz",
-    "shots": "Luz brillante",
-    "description": "Luces de bengala clásicas en caja ilustrada, ideales para disfrutar en familia.",
-    "pricePiece": 130,
-    "pricePack": 1170,
-    "packLabel": "Paquete c/10",
-    "image": "./img/prod-01.webp",
-    "alt": "Luces de Estrellas El Universo",
-    "inStock": true
-  },
-  {
-    "id": "prod-02",
-    "name": "Rosa de Colores",
-    "category": "Juguetería Infantil",
-    "badge": "Efecto Tierra",
-    "shots": "Giro multicolor",
-    "description": "Efecto giratorio de piso con chispas multicolor de larga duración.",
-    "pricePiece": 90,
-    "pricePack": 810,
-    "packLabel": "Paquete c/10",
-    "image": "./img/prod-02.webp",
-    "alt": "Rosa de Colores pirotecnia de piso",
-    "inStock": true
-  },
-  {
-    "id": "prod-03",
-    "name": "Volcanes Metálicos",
-    "category": "Solo Luz",
-    "badge": "Solo Luz",
-    "shots": "Fuente chispas",
-    "description": "Bolsa surtida de volcanes metálicos con fuente de chispas brillantes.",
-    "pricePiece": 90,
-    "pricePack": 810,
-    "packLabel": "Bolsa surtida",
-    "image": "./img/prod-03.webp",
-    "alt": "Volcanes Metálicos surtidos",
-    "inStock": true
-  },
-  {
-    "id": "prod-04",
-    "name": "Conos de Colores",
-    "category": "Solo Luz",
-    "badge": "Solo Luz",
-    "shots": "Fuente 30s",
-    "description": "Conos tradicionales de piso con fuente luminosa multicolor.",
-    "pricePiece": 90,
-    "pricePack": 810,
-    "packLabel": "Bolsa surtida",
-    "image": "./img/prod-04.webp",
-    "alt": "Conos de Colores pirotécnicos",
-    "inStock": true
-  },
-  {
-    "id": "prod-05",
-    "name": "Varitas Loco Loco",
-    "category": "Juguetería Infantil",
-    "badge": "Infantil · Luz",
-    "shots": "Chispas color",
-    "description": "Paquete de varitas luminosas multicolor de encendido sencillo.",
-    "pricePiece": 80,
-    "pricePack": 720,
-    "packLabel": "Paquete c/20",
-    "image": "./img/prod-05.webp",
-    "alt": "Varitas de colores Loco Loco",
-    "inStock": true
-  },
-  {
-    "id": "prod-06",
-    "name": "Paquete de Silbadores",
-    "category": "Trueno",
-    "badge": "Silbido",
-    "shots": "Alcance alto",
-    "description": "Cohetes silbadores tradicionales de ascenso rápido en presentación paquete.",
-    "pricePiece": 60,
-    "pricePack": 540,
+    "badge": "Juguetería Infantil",
+    "shots": "85 pzas",
+    "description": "Con 90 0 85 pzas",
+    "pricePiece": 85,
+    "pricePack": null,
     "packLabel": "Paquete",
-    "image": "./img/prod-06.webp",
-    "alt": "Paquete de cohetes silbadores",
+    "image": "./img/cat-001.webp",
+    "alt": "Abejas sencillas",
     "inStock": true
   },
   {
-    "id": "prod-07",
-    "name": "Batería de Candelas Multicolor",
-    "category": "Baterías / Cakes",
-    "badge": "Multicolor",
-    "shots": "Múltiples tiros",
-    "description": "Paquete de candelas en batería con disparos secuenciales luminosos.",
-    "pricePiece": 110,
-    "pricePack": 990,
-    "packLabel": "Paquete",
-    "image": "./img/prod-07.webp",
-    "alt": "Batería de candelas multicolor",
-    "inStock": true
-  },
-  {
-    "id": "prod-08",
-    "name": "Trabukos Jumbo",
-    "category": "Baterías / Cakes",
-    "badge": "Alto Impacto",
-    "shots": "Silbido + Cracker",
-    "description": "Caja de trabukos jumbo con doble efecto de silbato y remate cracker.",
-    "pricePiece": 80,
-    "pricePack": 720,
-    "packLabel": "Caja",
-    "image": "./img/prod-08.webp",
-    "alt": "Trabukos Jumbo efecto silbato y cracker",
-    "inStock": true
-  },
-  {
-    "id": "prod-09",
-    "name": "Billete Pirotécnico 500",
-    "category": "Juguetería Infantil",
-    "badge": "Novedad",
-    "shots": "Efecto sorpresa",
-    "description": "Novedoso paquete con diseño de billete y efecto luminoso de sorpresa.",
-    "pricePiece": 40,
-    "pricePack": 360,
-    "packLabel": "Paquete c/10",
-    "image": "./img/prod-09.webp",
-    "alt": "Billete Pirotécnico 500",
-    "inStock": true
-  },
-  {
-    "id": "prod-10",
-    "name": "Trabuco Marvin",
-    "category": "Baterías / Cakes",
-    "badge": "Aéreo",
-    "shots": "Tiros de color",
-    "description": "Caja de trabucos de colores con disparos aéreos variados.",
-    "pricePiece": 35,
-    "pricePack": 315,
-    "packLabel": "Caja",
-    "image": "./img/prod-10.webp",
-    "alt": "Trabuco Marvin pirotecnia",
-    "inStock": true
-  },
-  {
-    "id": "prod-11",
-    "name": "Olla de Luz Bote Metálico",
+    "id": "elo-002",
+    "name": "Bola de humo de colores",
     "category": "Solo Luz",
     "badge": "Solo Luz",
-    "shots": "Fuente intensa",
-    "description": "Bote surtido con piezas metálicas de luz brillante para piso.",
-    "pricePiece": 45,
-    "pricePack": 405,
-    "packLabel": "Bote surtido",
-    "image": "./img/prod-11.webp",
-    "alt": "Olla de Luz en bote metálico",
+    "shots": "6 pzs",
+    "description": "Bolsita con 6 pzs",
+    "pricePiece": 180,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-002.webp",
+    "alt": "Bola de humo de colores",
+    "inStock": true,
+    "image2": "./img/cat-002-b.webp"
+  },
+  {
+    "id": "elo-003",
+    "name": "Cerillos estrella ⭐",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "10 bolsitas",
+    "description": "Paq.con 10 bolsitas de 95 pzas",
+    "pricePiece": 160,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-003.webp",
+    "alt": "Cerillos estrella ⭐",
     "inStock": true
   },
   {
-    "id": "prod-12",
-    "name": "Abanico Multicolor Secuencial",
-    "category": "Baterías / Cakes",
-    "badge": "Secuencial",
-    "shots": "Efecto abanico",
-    "description": "Batería en abanico de Pirotecnia México con disparos en secuencia.",
-    "pricePiece": 130,
-    "pricePack": 1170,
-    "packLabel": "Caja",
-    "image": "./img/prod-12.webp",
-    "alt": "Abanico Multicolor Secuencial",
+    "id": "elo-004",
+    "name": "Volcán grande de lluvia",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "48 pzas",
+    "description": "Con 48 pzas",
+    "pricePiece": 85,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-004.webp",
+    "alt": "Volcán grande de lluvia",
     "inStock": true
   },
   {
-    "id": "prod-13",
-    "name": "Cuete Blanco Tradicional",
+    "id": "elo-005",
+    "name": "Cañón bombita",
     "category": "Trueno",
     "badge": "Trueno",
-    "shots": "Detonación",
-    "description": "Paquete clásico de cuetes blancos de trueno tradicional.",
-    "pricePiece": 60,
-    "pricePack": 540,
+    "shots": "100 pzas",
+    "description": "Con 100 pzas",
+    "pricePiece": 35,
+    "pricePack": null,
     "packLabel": "Paquete",
-    "image": "./img/prod-13.webp",
-    "alt": "Cuete Blanco Tradicional",
+    "image": "./img/cat-005.webp",
+    "alt": "Cañón bombita",
     "inStock": true
   },
   {
-    "id": "prod-14",
-    "name": "Huevitos y Trompos Surtidos",
+    "id": "elo-006",
+    "name": "Mazapán",
     "category": "Juguetería Infantil",
-    "badge": "Infantil",
-    "shots": "Chispas color",
-    "description": "Bolsa doble con surtido infantil de figuras de colores con chispas.",
-    "pricePiece": 60,
-    "pricePack": 540,
-    "packLabel": "Bolsa surtida",
-    "image": "./img/prod-14.webp",
-    "alt": "Huevitos y Trompos Surtidos",
-    "inStock": true
-  },
-  {
-    "id": "prod-15",
-    "name": "Vara de Luz Dorada",
-    "category": "Solo Luz",
-    "badge": "Solo Luz",
-    "shots": "Estela dorada",
-    "description": "Atado de varas con proyección de luz dorada para exterior.",
-    "pricePiece": 70,
-    "pricePack": 630,
-    "packLabel": "Atado",
-    "image": "./img/prod-15.webp",
-    "alt": "Vara de Luz Dorada",
-    "inStock": true
-  },
-  {
-    "id": "prod-16",
-    "name": "Vara Pajarera Rosa",
-    "category": "Solo Luz",
-    "badge": "Solo Luz",
-    "shots": "Luz brillante",
-    "description": "Atado de varas luminosas en presentación rosa de larga duración.",
-    "pricePiece": 70,
-    "pricePack": 630,
-    "packLabel": "Atado",
-    "image": "./img/prod-16.webp",
-    "alt": "Vara Pajarera Rosa",
-    "inStock": true
-  },
-  {
-    "id": "prod-17",
-    "name": "Bazuka Infantil c/6",
-    "category": "Baterías / Cakes",
-    "badge": "Paquete c/6",
-    "shots": "Esferas color",
-    "description": "Paquete con 6 piezas tipo bazuka con esferas de efecto luminoso.",
-    "pricePiece": 120,
-    "pricePack": 1080,
-    "packLabel": "Paquete c/6",
-    "image": "./img/prod-17.webp",
-    "alt": "Bazuka Infantil con 6 piezas",
-    "inStock": true
-  },
-  {
-    "id": "prod-18",
-    "name": "Volcán de Diamantina con Cracker",
-    "category": "Solo Luz",
-    "badge": "Luz + Cracker",
-    "shots": "Diamantina",
-    "description": "Bolsa de volcanes azul metálico con lluvia de diamantina y cracker.",
-    "pricePiece": 100,
-    "pricePack": 900,
-    "packLabel": "Bolsa",
-    "image": "./img/prod-18.webp",
-    "alt": "Volcán de Diamantina con Cracker",
-    "inStock": true
-  },
-  {
-    "id": "prod-19",
-    "name": "Bombas y Trompos de Color",
-    "category": "Juguetería Infantil",
-    "badge": "Infantil",
-    "shots": "Chispas piso",
-    "description": "Bolsa de piezas esféricas coloridas con chispas de piso.",
-    "pricePiece": 60,
-    "pricePack": 540,
-    "packLabel": "Bolsa",
-    "image": "./img/prod-19.webp",
-    "alt": "Bombas y Trompos de Color",
-    "inStock": true
-  },
-  {
-    "id": "prod-20",
-    "name": "Candelas Romanas Multicolor",
-    "category": "Baterías / Cakes",
-    "badge": "Perlas Luz",
-    "shots": "Disparos color",
-    "description": "Paquete de candelas de perlas luminosas en colores surtidos.",
-    "pricePiece": 60,
-    "pricePack": 540,
-    "packLabel": "Paquete",
-    "image": "./img/prod-20.webp",
-    "alt": "Candelas Romanas Multicolor",
-    "inStock": true
-  },
-  {
-    "id": "prod-21",
-    "name": "Trabucos de Luz y Cracker",
-    "category": "Baterías / Cakes",
-    "badge": "Luz + Cracker",
-    "shots": "Tiros aéreos",
-    "description": "Caja exhibidora con trabucos de destello brillante y efecto cracker.",
-    "pricePiece": 50,
-    "pricePack": 450,
-    "packLabel": "Caja",
-    "image": "./img/prod-21.webp",
-    "alt": "Trabucos de Luz y Cracker",
-    "inStock": true
-  },
-  {
-    "id": "prod-22",
-    "name": "Cebollitas 3 Baños",
-    "category": "Juguetería Infantil",
-    "badge": "Infantil",
-    "shots": "Triple efecto",
-    "description": "Bolsa grande de cebollitas tronadoras triples para diversión familiar.",
-    "pricePiece": 85,
-    "pricePack": 765,
-    "packLabel": "Bolsa grande",
-    "image": "./img/prod-22.webp",
-    "alt": "Cebollitas 3 Baños",
-    "inStock": true
-  },
-  {
-    "id": "prod-23",
-    "name": "Ollitas Metálicas Charola c/9",
-    "category": "Solo Luz",
-    "badge": "Solo Luz",
-    "shots": "9 fuentes",
-    "description": "Charola con 9 ollitas metálicas de colores con fuente de chispas.",
-    "pricePiece": 20,
-    "pricePack": 180,
-    "packLabel": "Charola c/9",
-    "image": "./img/prod-23.webp",
-    "alt": "Ollitas Metálicas Charola con 9 piezas",
-    "inStock": true
-  },
-  {
-    "id": "prod-24",
-    "name": "Conos de Luz Tradicionales",
-    "category": "Solo Luz",
-    "badge": "Solo Luz",
-    "shots": "Fuente alta",
-    "description": "Paquete de conos grandes con chorro de chispas plateadas y color.",
-    "pricePiece": 120,
-    "pricePack": 1080,
-    "packLabel": "Paquete",
-    "image": "./img/prod-24.webp",
-    "alt": "Conos de Luz Tradicionales",
-    "inStock": true
-  },
-  {
-    "id": "prod-25",
-    "name": "Night Light Flash (24x6)",
-    "category": "Solo Luz",
-    "badge": "Flash",
-    "shots": "Destello vivo",
-    "description": "Caja exhibidora Hecho en México con 24 cajitas de flash nocturno.",
-    "pricePiece": 150,
-    "pricePack": 1350,
-    "packLabel": "Caja 24x6",
-    "image": "./img/prod-25.webp",
-    "alt": "Night Light Flash",
-    "inStock": true
-  },
-  {
-    "id": "prod-26",
-    "name": "Bolas de Humo Neón",
-    "category": "Solo Luz",
-    "badge": "Humo Color",
-    "shots": "Humo denso",
-    "description": "Tubos con esferas de humo espeso en colores neón surtidos.",
-    "pricePiece": 20,
-    "pricePack": 180,
-    "packLabel": "Tubo",
-    "image": "./img/prod-26.webp",
-    "alt": "Bolas de Humo Neón",
-    "inStock": true
-  },
-  {
-    "id": "prod-27",
-    "name": "Cebollitas Tronadoras Clásicas",
-    "category": "Juguetería Infantil",
-    "badge": "Infantil",
-    "shots": "Impacto leve",
-    "description": "Bolsa surtida de cebollitas y juguetería tronadora tradicional.",
-    "pricePiece": 85,
-    "pricePack": 765,
-    "packLabel": "Bolsa grande",
-    "image": "./img/prod-27.webp",
-    "alt": "Cebollitas Tronadoras Clásicas",
-    "inStock": true
-  },
-  {
-    "id": "prod-28",
-    "name": "Cohetones Misil c/25",
-    "category": "Trueno",
-    "badge": "Paquete c/25",
-    "shots": "Ascenso + Trueno",
-    "description": "Paquete económico con 25 piezas de cohete aéreo con estela.",
-    "pricePiece": 60,
-    "pricePack": 540,
-    "packLabel": "Paquete c/25",
-    "image": "./img/prod-28.webp",
-    "alt": "Cohetones Misil con 25 piezas",
-    "inStock": true
-  },
-  {
-    "id": "prod-29",
-    "name": "Tortuguitas Giratorias c/4",
-    "category": "Juguetería Infantil",
-    "badge": "Infantil c/4",
-    "shots": "Giro piso",
-    "description": "Empaque con 4 tortuguitas giratorias de luz colorida para piso.",
-    "pricePiece": 50,
-    "pricePack": 450,
-    "packLabel": "Paquete c/4",
-    "image": "./img/prod-29.webp",
-    "alt": "Tortuguitas Giratorias",
-    "inStock": true
-  },
-  {
-    "id": "prod-30",
-    "name": "Catarinas Giratorias c/4",
-    "category": "Juguetería Infantil",
-    "badge": "Infantil c/4",
-    "shots": "Giro piso",
-    "description": "Empaque con 4 catarinas con efecto giratorio de chispas en el piso.",
-    "pricePiece": 50,
-    "pricePack": 450,
-    "packLabel": "Paquete c/4",
-    "image": "./img/prod-30.webp",
-    "alt": "Catarinas Giratorias",
-    "inStock": true
-  },
-  {
-    "id": "prod-31",
-    "name": "Patitos Luminosos",
-    "category": "Juguetería Infantil",
-    "badge": "Infantil",
-    "shots": "Luz divertida",
-    "description": "Bolsa con figuras de patitos de juguetería pirotécnica infantil.",
-    "pricePiece": 60,
-    "pricePack": 540,
-    "packLabel": "Bolsa",
-    "image": "./img/prod-31.webp",
-    "alt": "Patitos Luminosos",
-    "inStock": true
-  },
-  {
-    "id": "prod-32",
-    "name": "Abejorro El Donking",
-    "category": "Juguetería Infantil",
-    "badge": "Giro Aéreo",
-    "shots": "Ascenso rápido",
-    "description": "Caja con piezas de efecto abejorro giratorio ascendente.",
-    "pricePiece": 90,
-    "pricePack": 810,
-    "packLabel": "Caja",
-    "image": "./img/prod-32.webp",
-    "alt": "Abejorro El Donking",
-    "inStock": true
-  },
-  {
-    "id": "prod-33",
-    "name": "Super Bazuka Chihuahua",
-    "category": "Baterías / Cakes",
-    "badge": "Bazuka",
-    "shots": "Esferas aéreas",
-    "description": "Tubo lanzador Super Bazuka con esferas de proyección aérea multicolor.",
-    "pricePiece": 150,
-    "pricePack": 1350,
-    "packLabel": "Pieza / Set",
-    "image": "./img/prod-33.webp",
-    "alt": "Super Bazuka Chihuahua",
-    "inStock": true
-  },
-  {
-    "id": "prod-34",
-    "name": "Bazooka Grande de Esferas",
-    "category": "Baterías / Cakes",
-    "badge": "Bazooka",
-    "shots": "Lanzamiento alto",
-    "description": "Bazooka tubular grande con esferas luminosas y remate aéreo.",
-    "pricePiece": 150,
-    "pricePack": 1350,
-    "packLabel": "Pieza / Set",
-    "image": "./img/prod-34.webp",
-    "alt": "Bazooka Grande de Esferas",
-    "inStock": true
-  },
-  {
-    "id": "prod-35",
-    "name": "Bolsitas Botana Luz y Cracker",
-    "category": "Juguetería Infantil",
-    "badge": "Novedad",
+    "badge": "Juguetería Infantil",
     "shots": "Luz + Cracker",
-    "description": "Divertido empaque estilo botana con efecto combinado de luz y cracker.",
-    "pricePiece": 50,
-    "pricePack": 450,
+    "description": "Craker y luz",
+    "pricePiece": 35,
+    "pricePack": null,
     "packLabel": "Paquete",
-    "image": "./img/prod-35.webp",
-    "alt": "Bolsitas Botana Luz y Cracker",
+    "image": "./img/cat-006.webp",
+    "alt": "Mazapán",
     "inStock": true
   },
   {
-    "id": "prod-36",
-    "name": "Botecitos Play de Colores",
-    "category": "Juguetería Infantil",
-    "badge": "Infantil",
-    "shots": "Fuente color",
-    "description": "Charola de botecitos coloridos con fuente luminosa suave para piso.",
-    "pricePiece": 45,
-    "pricePack": 405,
-    "packLabel": "Charola",
-    "image": "./img/prod-36.webp",
-    "alt": "Botecitos Play de Colores",
-    "inStock": true
-  },
-  {
-    "id": "prod-37",
-    "name": "Lluvia de Estrellas de Colores",
+    "id": "elo-007",
+    "name": "Florero multicolor",
     "category": "Solo Luz",
     "badge": "Solo Luz",
-    "shots": "Lluvia color",
-    "description": "Paquete doble de varitas con brillante lluvia de estrellas multicolor.",
-    "pricePiece": 150,
-    "pricePack": 1350,
-    "packLabel": "Paquete doble",
-    "image": "./img/prod-37.webp",
-    "alt": "Lluvia de Estrellas de Colores",
-    "inStock": true
-  },
-  {
-    "id": "prod-38",
-    "name": "Palomitas Explosivas",
-    "category": "Juguetería Infantil",
-    "badge": "Infantil",
-    "shots": "Cracker piso",
-    "description": "Bolsas temáticas Hecho en México con efecto cracker tipo palomitas.",
-    "pricePiece": 50,
-    "pricePack": 450,
+    "shots": "12 pzas",
+    "description": "Con 12 pzas",
+    "pricePiece": 65,
+    "pricePack": null,
     "packLabel": "Paquete",
-    "image": "./img/prod-38.webp",
-    "alt": "Palomitas Explosivas",
+    "image": "./img/cat-007.webp",
+    "alt": "Florero multicolor",
     "inStock": true
   },
   {
-    "id": "prod-39",
-    "name": "Conos Chispas de Colores",
-    "category": "Juguetería Infantil",
-    "badge": "Infantil",
-    "shots": "Fuente suave",
-    "description": "Paquete de conitos coloridos de luz brillante para piso.",
-    "pricePiece": 50,
-    "pricePack": 450,
+    "id": "elo-008",
+    "name": "Abanico de 25 tiros",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "25 tiros",
+    "description": "Secuencial",
+    "pricePiece": 180,
+    "pricePack": null,
     "packLabel": "Paquete",
-    "image": "./img/prod-39.webp",
-    "alt": "Conos Chispas de Colores",
+    "image": "./img/cat-008.webp",
+    "alt": "Abanico de 25 tiros",
     "inStock": true
   },
   {
-    "id": "prod-40",
-    "name": "Paquete Surtido Tradicional",
-    "category": "Trueno",
-    "badge": "Surtido",
-    "shots": "Trueno clásico",
-    "description": "Paquete envuelto tradicional con surtido pirotécnico clásico.",
+    "id": "elo-009",
+    "name": "Hormiguero",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "50 pzas",
+    "description": "Con 3 colores y craker y 50 pzas",
     "pricePiece": 130,
-    "pricePack": 1170,
+    "pricePack": null,
     "packLabel": "Paquete",
-    "image": "./img/prod-40.webp",
-    "alt": "Paquete Surtido Tradicional",
+    "image": "./img/cat-009.webp",
+    "alt": "Hormiguero",
     "inStock": true
   },
   {
-    "id": "prod-41",
-    "name": "Tamalitos El Chino",
+    "id": "elo-010",
+    "name": "Bob esponja sonic y Mamut luz craker con color",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Luz + Cracker",
+    "description": "craker de Flor y colores",
+    "pricePiece": 40,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-010.webp",
+    "alt": "Bob esponja sonic y Mamut luz craker con color",
+    "inStock": true
+  },
+  {
+    "id": "elo-011",
+    "name": "Gallina de luz y silbato",
     "category": "Trueno",
     "badge": "Trueno",
-    "shots": "Detonación",
-    "description": "Caja exhibidora Pirotecnia El Chino con tamalitos tradicionales de trueno.",
-    "pricePiece": 45,
-    "pricePack": 405,
-    "packLabel": "Caja",
-    "image": "./img/prod-41.webp",
-    "alt": "Tamalitos El Chino",
-    "inStock": true
-  },
-  {
-    "id": "prod-42",
-    "name": "Hormiguero 72 Piezas",
-    "category": "Juguetería Infantil",
-    "badge": "72 Piezas",
-    "shots": "Chispas múltiples",
-    "description": "Bolsa con 72 esferas rojas de efecto hormiguero con múltiples chispas.",
-    "pricePiece": 100,
-    "pricePack": 900,
-    "packLabel": "Bolsa c/72",
-    "image": "./img/prod-42.webp",
-    "alt": "Hormiguero 72 Piezas",
-    "inStock": true
-  },
-  {
-    "id": "prod-43",
-    "name": "Tanque Móvil de Chispas",
-    "category": "Juguetería Infantil",
-    "badge": "Infantil",
-    "shots": "Avance + Luz",
-    "description": "Caja con figura tipo tanque que avanza en el piso lanzando chispas.",
-    "pricePiece": 75,
-    "pricePack": 675,
-    "packLabel": "Caja",
-    "image": "./img/prod-43.webp",
-    "alt": "Tanque Móvil de Chispas",
-    "inStock": true
-  },
-  {
-    "id": "prod-44",
-    "name": "Orugas Multicolor",
-    "category": "Juguetería Infantil",
-    "badge": "Infantil",
-    "shots": "Chispas color",
-    "description": "Caja exhibidora con figuras tipo oruga de luz y color para piso.",
-    "pricePiece": 35,
-    "pricePack": 315,
-    "packLabel": "Caja",
-    "image": "./img/prod-44.webp",
-    "alt": "Orugas Multicolor",
-    "inStock": true
-  },
-  {
-    "id": "prod-45",
-    "name": "Mini Bazuka TNT",
-    "category": "Baterías / Cakes",
-    "badge": "Mortero",
-    "shots": "Disparo aéreo",
-    "description": "Mortero individual TNT de disparo vertical con apertura luminosa.",
+    "shots": "Pirotecnia",
+    "description": "Avanza silbando",
     "pricePiece": 50,
-    "pricePack": 450,
-    "packLabel": "Caja",
-    "image": "./img/prod-45.webp",
-    "alt": "Mini Bazuka TNT",
-    "inStock": true
-  },
-  {
-    "id": "prod-46",
-    "name": "Candelas Correcaminos y Barril",
-    "category": "Solo Luz",
-    "badge": "Variedad",
-    "shots": "Tiros luz",
-    "description": "Surtido de candelas luminosas Correcaminos, Espiri y Barril del Chavo.",
-    "pricePiece": 45,
-    "pricePack": 405,
+    "pricePack": null,
     "packLabel": "Paquete",
-    "image": "./img/prod-46.webp",
-    "alt": "Candelas Correcaminos y Barril",
+    "image": "./img/cat-011.webp",
+    "alt": "Gallina de luz y silbato",
     "inStock": true
   },
   {
-    "id": "prod-47",
-    "name": "Vara King Cobra URBA",
-    "category": "Trueno",
-    "badge": "URBA · Silbido",
-    "shots": "Silbido agudo",
-    "description": "Caja de varas cohete King Cobra URBA de ascenso rápido y gran silbido.",
-    "pricePiece": 250,
-    "pricePack": 2250,
-    "packLabel": "Caja",
-    "image": "./img/prod-47.webp",
-    "alt": "Vara King Cobra URBA",
-    "inStock": true
-  },
-  {
-    "id": "prod-48",
-    "name": "Flash Rojo Pyroenanos",
-    "category": "Solo Luz",
-    "badge": "Flash Intenso",
-    "shots": "Estrobo luz",
-    "description": "Cajas de destellos flash intensos de alta visibilidad nocturna.",
-    "pricePiece": 150,
-    "pricePack": 1350,
-    "packLabel": "Paquete cajas",
-    "image": "./img/prod-48.webp",
-    "alt": "Flash Rojo Pyroenanos",
-    "inStock": true
-  },
-  {
-    "id": "prod-49",
-    "name": "Cracker Spinners Discos",
+    "id": "elo-012",
+    "name": "Acuarelas",
     "category": "Juguetería Infantil",
-    "badge": "Giro + Luz",
-    "shots": "Discos color",
-    "description": "Cajas de discos giratorios con chispa de color y ligero cracker.",
-    "pricePiece": 20,
-    "pricePack": 180,
-    "packLabel": "Paquete cajas",
-    "image": "./img/prod-49.webp",
-    "alt": "Cracker Spinners Discos",
+    "badge": "Juguetería Infantil",
+    "shots": "12 pzas",
+    "description": "Con 12 pzas",
+    "pricePiece": 30,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-012.webp",
+    "alt": "Acuarelas",
     "inStock": true
   },
   {
-    "id": "prod-50",
-    "name": "Esferas del Dragón Estrobo",
-    "category": "Solo Luz",
-    "badge": "Estrobo",
-    "shots": "Lluvia colores",
-    "description": "Paquete con esferas coleccionables de luz estrobo y lluvia de colores.",
-    "pricePiece": 45,
-    "pricePack": 405,
-    "packLabel": "Blíster",
-    "image": "./img/prod-50.webp",
-    "alt": "Esferas del Dragón Estrobo",
+    "id": "elo-013",
+    "name": "Tormenta luminosa",
+    "category": "Juguetería Infantil",
+    "badge": "Falta revisar · Duplicado",
+    "shots": "25 pzas",
+    "description": "Craker y colores 25 pzas",
+    "pricePiece": 50,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-013.webp",
+    "alt": "Tormenta luminosa",
     "inStock": true
   },
   {
-    "id": "prod-51",
-    "name": "Pokebolas Luz Estrobo",
-    "category": "Solo Luz",
-    "badge": "Estrobo",
-    "shots": "Lluvia colores",
-    "description": "Blíster con esferas temáticas de luz estrobo brillante y lluvia de color.",
-    "pricePiece": 45,
-    "pricePack": 405,
-    "packLabel": "Blíster",
-    "image": "./img/prod-51.webp",
-    "alt": "Pokebolas Luz Estrobo",
+    "id": "elo-014",
+    "name": "Silbato toro loco",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "4 rollos",
+    "description": "Con 4 rollos de 12 pzas",
+    "pricePiece": 100,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-014.webp",
+    "alt": "Silbato toro loco",
     "inStock": true
   },
   {
-    "id": "prod-52",
-    "name": "Vara Spotnik Estela Plateada",
+    "id": "elo-015",
+    "name": "crisantemo de 3 pulgadas",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "3 tiros",
+    "description": "con 3 tiros en colores",
+    "pricePiece": 160,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-015.webp",
+    "alt": "crisantemo de 3 pulgadas",
+    "inStock": true
+  },
+  {
+    "id": "elo-016",
+    "name": "Trabuco mixi",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "6 pzas",
+    "description": "Con 6 pzas",
+    "pricePiece": 40,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-016.webp",
+    "alt": "Trabuco mixi",
+    "inStock": true
+  },
+  {
+    "id": "elo-017",
+    "name": "Mono tiros de colores",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "Pirotecnia",
+    "description": "Pza diferentes colores",
+    "pricePiece": 180,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-017.webp",
+    "alt": "Mono tiros de colores",
+    "inStock": true
+  },
+  {
+    "id": "elo-018",
+    "name": "Abejas Enciso",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "95 pzas",
+    "description": "Con titanio de primera comunión 95 pzas",
+    "pricePiece": 95,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-018.webp",
+    "alt": "Abejas Enciso",
+    "inStock": true
+  },
+  {
+    "id": "elo-019",
+    "name": "Tormenta luminosa",
+    "category": "Juguetería Infantil",
+    "badge": "Falta revisar · Duplicado",
+    "shots": "Luz + Cracker",
+    "description": "Cracker de Flor y colores",
+    "pricePiece": 50,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-019.webp",
+    "alt": "Tormenta luminosa",
+    "inStock": true
+  },
+  {
+    "id": "elo-020",
+    "name": "chispitas de luz cometín",
     "category": "Solo Luz",
-    "badge": "URBA · Estela",
-    "shots": "Estela plateada",
-    "description": "Caja de varas Spotnik marca URBA con estela plateada ascendente.",
+    "badge": "Solo Luz",
+    "shots": "10 bolsitas",
+    "description": "10 bolsitas con 95 pzas",
+    "pricePiece": 85,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-020.webp",
+    "alt": "chispitas de luz cometín",
+    "inStock": true
+  },
+  {
+    "id": "elo-021",
+    "name": "Silbatin Urba",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "Pirotecnia",
+    "description": "Silbato con lluvia",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-021.webp",
+    "alt": "Silbatin Urba",
+    "inStock": true
+  },
+  {
+    "id": "elo-022",
+    "name": "Poquebolas",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "6 pzas",
+    "description": "Con 6 pzas",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-022.webp",
+    "alt": "Poquebolas",
+    "inStock": true
+  },
+  {
+    "id": "elo-023",
+    "name": "Abejorros mixi",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "12 pzs",
+    "description": "12 pzs se eleva en 3 tiempos",
     "pricePiece": 90,
-    "pricePack": 810,
-    "packLabel": "Caja",
-    "image": "./img/prod-52.webp",
-    "alt": "Vara Spotnik Estela Plateada URBA",
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-023.webp",
+    "alt": "Abejorros mixi",
+    "inStock": true
+  },
+  {
+    "id": "elo-024",
+    "name": "Escupidor de craker de luz",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "Luz + Cracker",
+    "description": "Craker de luz y colores 🌈",
+    "pricePiece": 65,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-024.webp",
+    "alt": "Escupidor de craker de luz",
+    "inStock": true
+  },
+  {
+    "id": "elo-025",
+    "name": "Luz de cajita",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "50 cajitas",
+    "description": "Lluvia de luz para las Posadas con 50 cajitas",
+    "pricePiece": 135,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-025.webp",
+    "alt": "Luz de cajita",
+    "inStock": true
+  },
+  {
+    "id": "elo-026",
+    "name": "Misil",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "50 pzas",
+    "description": "Marca enciso con 50 pzas",
+    "pricePiece": 130,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-026.webp",
+    "alt": "Misil",
+    "inStock": true
+  },
+  {
+    "id": "elo-027",
+    "name": "Piñatas de dulces",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Pirotecnia",
+    "description": "Llamar para informarte sobré el precio",
+    "pricePiece": 0,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-027.webp",
+    "alt": "Piñatas de dulces",
+    "inStock": true
+  },
+  {
+    "id": "elo-028",
+    "name": "Voladoras de luces de diamantina",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "Pirotecnia",
+    "description": "Descripción pendiente.",
+    "pricePiece": 100,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-028.webp",
+    "alt": "Voladoras de luces de diamantina",
+    "inStock": true
+  },
+  {
+    "id": "elo-029",
+    "name": "Chilote",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "6 pzas",
+    "description": "Con 6 pzas",
+    "pricePiece": 30,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-029.webp",
+    "alt": "Chilote",
+    "inStock": true
+  },
+  {
+    "id": "elo-030",
+    "name": "Cometa serrano",
+    "category": "Solo Luz",
+    "badge": "Falta revisar · Duplicado",
+    "shots": "10 bolsitas",
+    "description": "10 bolsitas de 95 pzas",
+    "pricePiece": 120,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-030.webp",
+    "alt": "Cometa serrano",
+    "inStock": true
+  },
+  {
+    "id": "elo-031",
+    "name": "pajarera luminosa de trueno",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "Pirotecnia",
+    "description": "luz y trueno ala vez",
+    "pricePiece": 130,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-031.webp",
+    "alt": "pajarera luminosa de trueno",
+    "inStock": true
+  },
+  {
+    "id": "elo-032",
+    "name": "Trabuco especial Miky original",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "Luz + Cracker",
+    "description": "con luces de colores y craker de Flor",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-032.webp",
+    "alt": "Trabuco especial Miky original",
+    "inStock": true
+  },
+  {
+    "id": "elo-033",
+    "name": "Baritas de humo de colores",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "Humo color",
+    "description": "Humo de colores",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-033.webp",
+    "alt": "Baritas de humo de colores",
+    "inStock": true
+  },
+  {
+    "id": "elo-034",
+    "name": "Paloma bebé",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "10 bolsitas",
+    "description": "10 bolsitas de 95 pzas",
+    "pricePiece": 140,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-034.webp",
+    "alt": "Paloma bebé",
+    "inStock": true
+  },
+  {
+    "id": "elo-035",
+    "name": "craker bomb Luz",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Luz + Cracker",
+    "description": "Craker de Flor y estrobo",
+    "pricePiece": 145,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-035.webp",
+    "alt": "craker bomb Luz",
+    "inStock": true
+  },
+  {
+    "id": "elo-036",
+    "name": "Cometa 🪁",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "10 bolsitas",
+    "description": "Bolsa con 10 bolsitas de 95 pzs",
+    "pricePiece": 85,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-036.webp",
+    "alt": "Cometa 🪁",
+    "inStock": true
+  },
+  {
+    "id": "elo-037",
+    "name": "Trabucos especiales",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "6 pzas",
+    "description": "Con 6 pzas",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-037.webp",
+    "alt": "Trabucos especiales",
+    "inStock": true
+  },
+  {
+    "id": "elo-038",
+    "name": "Mosaico mediano",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "10 pzas",
+    "description": "Con 10 pzas",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-038.webp",
+    "alt": "Mosaico mediano",
+    "inStock": true
+  },
+  {
+    "id": "elo-039",
+    "name": "Ovni Marvin",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "10 pzs",
+    "description": "Caja con 10 pzs",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-039.webp",
+    "alt": "Ovni Marvin",
+    "inStock": true
+  },
+  {
+    "id": "elo-040",
+    "name": "Pulgas de colores",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Pirotecnia",
+    "description": "Escupe lucecitas simulando pulgas y cambian de color",
+    "pricePiece": 38,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-040.webp",
+    "alt": "Pulgas de colores",
+    "inStock": true
+  },
+  {
+    "id": "elo-041",
+    "name": "Chupacabras",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "10 pzas",
+    "description": "Con 10 pzas",
+    "pricePiece": 45,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-041.webp",
+    "alt": "Chupacabras",
+    "inStock": true
+  },
+  {
+    "id": "elo-042",
+    "name": "bateria mini cake",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "25 tiros",
+    "description": "25 tiros tipo trabuco color y craker",
+    "pricePiece": 180,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-042.webp",
+    "alt": "bateria mini cake",
+    "inStock": true
+  },
+  {
+    "id": "elo-043",
+    "name": "Ovni mixi",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "10 pzas",
+    "description": "Con 10 pzas",
+    "pricePiece": 40,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-043.webp",
+    "alt": "Ovni mixi",
+    "inStock": true
+  },
+  {
+    "id": "elo-044",
+    "name": "Gotitas de colores",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Pirotecnia",
+    "description": "Luz de color",
+    "pricePiece": 40,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-044.webp",
+    "alt": "Gotitas de colores",
+    "inStock": true
+  },
+  {
+    "id": "elo-045",
+    "name": "Olla grande",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "Pirotecnia",
+    "description": "Luz",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-045.webp",
+    "alt": "Olla grande",
+    "inStock": true
+  },
+  {
+    "id": "elo-046",
+    "name": "Pistolita",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Pirotecnia",
+    "description": "Descripción pendiente.",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-046.webp",
+    "alt": "Pistolita",
+    "inStock": true
+  },
+  {
+    "id": "elo-047",
+    "name": "Luciérnaga de gelatina",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "144 pzas",
+    "description": "Buela y echa luz blanca con 144 pzas",
+    "pricePiece": 40,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-047.webp",
+    "alt": "Luciérnaga de gelatina",
+    "inStock": true
+  },
+  {
+    "id": "elo-048",
+    "name": "Rosa con craker",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "6 pzas",
+    "description": "Paq.con 12 paquetes con 6 pzas",
+    "pricePiece": 200,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-048.webp",
+    "alt": "Rosa con craker",
+    "inStock": true
+  },
+  {
+    "id": "elo-049",
+    "name": "Paloma con 50pz",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "50 pzas",
+    "description": "Bolsa con 50 pzas",
+    "pricePiece": 90,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-049.webp",
+    "alt": "Paloma con 50pz",
+    "inStock": true
+  },
+  {
+    "id": "elo-050",
+    "name": "Cañón bebé",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "10 bolsitas",
+    "description": "10 bolsitas con 95 pzas",
+    "pricePiece": 130,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-050.webp",
+    "alt": "Cañón bebé",
+    "inStock": true
+  },
+  {
+    "id": "elo-051",
+    "name": "Sonaja chica",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "Pirotecnia",
+    "description": "Batería tipo trabuco",
+    "pricePiece": 90,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-051.webp",
+    "alt": "Sonaja chica",
+    "inStock": true
+  },
+  {
+    "id": "elo-052",
+    "name": "Tubos de humo colores",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "Humo color",
+    "description": "Descripción pendiente.",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-052.webp",
+    "alt": "Tubos de humo colores",
+    "inStock": true
+  },
+  {
+    "id": "elo-053",
+    "name": "Barquillos de luz fría",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "Luz fría",
+    "description": "Lluvia fria no quema para niños pequeños",
+    "pricePiece": 65,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-053.webp",
+    "alt": "Barquillos de luz fría",
+    "inStock": true
+  },
+  {
+    "id": "elo-054",
+    "name": "crisantemo de 4 pulgadas 5 tiros",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "5 tiros",
+    "description": "5 tiros de colores",
+    "pricePiece": 750,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-054.webp",
+    "alt": "crisantemo de 4 pulgadas 5 tiros",
+    "inStock": true
+  },
+  {
+    "id": "elo-055",
+    "name": "Cometin",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "150 pzas",
+    "description": "Con 150 pzas",
+    "pricePiece": 50,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-055.webp",
+    "alt": "Cometin",
+    "inStock": true
+  },
+  {
+    "id": "elo-056",
+    "name": "Trabuco de luz en plato plato",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "10 pzs",
+    "description": "Con 10 pzs y pura luz con craker de Flor",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-056.webp",
+    "alt": "Trabuco de luz en plato plato",
+    "inStock": true
+  },
+  {
+    "id": "elo-057",
+    "name": "Buscapié",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "Pirotecnia",
+    "description": "Con luz",
+    "pricePiece": 120,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-057.webp",
+    "alt": "Buscapié",
+    "inStock": true
+  },
+  {
+    "id": "elo-058",
+    "name": "mega cometon luz",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "12 pzs",
+    "description": "luz blanca con 12 pzs",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-058.webp",
+    "alt": "mega cometon luz",
+    "inStock": true
+  },
+  {
+    "id": "elo-059",
+    "name": "Crayón de luz colores",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Pirotecnia",
+    "description": "Descripción pendiente.",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-059.webp",
+    "alt": "Crayón de luz colores",
+    "inStock": true
+  },
+  {
+    "id": "elo-060",
+    "name": "Garapiñados de luz",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "Pirotecnia",
+    "description": "Tipo cometa con fuerza y luz",
+    "pricePiece": 30,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-060.webp",
+    "alt": "Garapiñados de luz",
+    "inStock": true
+  },
+  {
+    "id": "elo-061",
+    "name": "Pokebolas",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "6 pzas",
+    "description": "Con 6 pzas craker y luego de colores",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-061.webp",
+    "alt": "Pokebolas",
+    "inStock": true
+  },
+  {
+    "id": "elo-062",
+    "name": "mini candela 3 tiros de colores y craker",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "3 tiros",
+    "description": "con 3 tirosde luz de colores y craker",
+    "pricePiece": 50,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-062.webp",
+    "alt": "mini candela 3 tiros de colores y craker",
+    "inStock": true
+  },
+  {
+    "id": "elo-063",
+    "name": "Bara Urba silvadora presentación original Urba",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "100 pzas",
+    "description": "Con titanio y 100 pzas",
+    "pricePiece": 100,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-063.webp",
+    "alt": "Bara Urba silvadora presentación original Urba",
+    "inStock": true
+  },
+  {
+    "id": "elo-064",
+    "name": "Silbato de piso",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "144 pzas",
+    "description": "Con 144 pzas",
+    "pricePiece": 50,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-064.webp",
+    "alt": "Silbato de piso",
+    "inStock": true
+  },
+  {
+    "id": "elo-065",
+    "name": "Chuky",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "8 pzas",
+    "description": "Gira y se eleva con Luz con 8 pzas",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-065.webp",
+    "alt": "Chuky",
+    "inStock": true
+  },
+  {
+    "id": "elo-066",
+    "name": "Velita pastelera",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Pirotecnia",
+    "description": "Descripción pendiente.",
+    "pricePiece": 7,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-066.webp",
+    "alt": "Velita pastelera",
+    "inStock": true
+  },
+  {
+    "id": "elo-067",
+    "name": "Pirinolas",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Pirotecnia",
+    "description": "Luz y silbido",
+    "pricePiece": 50,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-067.webp",
+    "alt": "Pirinolas",
+    "inStock": true
+  },
+  {
+    "id": "elo-068",
+    "name": "pajarera",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "Pirotecnia",
+    "description": "Las varitas de trueno todas funcionan al 100 %todas suben y truenan no es de la censilla",
+    "pricePiece": 120,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-068.webp",
+    "alt": "pajarera",
+    "inStock": true
+  },
+  {
+    "id": "elo-069",
+    "name": "Bateria Arcoiris",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "36 disparos",
+    "description": "36 disparos de colores",
+    "pricePiece": 650,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-069.webp",
+    "alt": "Bateria Arcoiris",
+    "inStock": true
+  },
+  {
+    "id": "elo-070",
+    "name": "R 15 Avispa original",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "97 pzas",
+    "description": "Con 95 o 97 pzas",
+    "pricePiece": 80,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-070.webp",
+    "alt": "R 15 Avispa original",
+    "inStock": true
+  },
+  {
+    "id": "elo-071",
+    "name": "Chupacabras luz y craker de Flor",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "Luz + Cracker",
+    "description": "Chillido como gato y luz",
+    "pricePiece": 45,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-071.webp",
+    "alt": "Chupacabras luz y craker de Flor",
+    "inStock": true
+  },
+  {
+    "id": "elo-072",
+    "name": "Legos",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "20 pzas",
+    "description": "Con 20 pzas",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-072.webp",
+    "alt": "Legos",
+    "inStock": true
+  },
+  {
+    "id": "elo-073",
+    "name": "Paloma mediana",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "240 pzas",
+    "description": "Con 240 pzas",
+    "pricePiece": 160,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-073.webp",
+    "alt": "Paloma mediana",
+    "inStock": true
+  },
+  {
+    "id": "elo-074",
+    "name": "Vecindad del chavo, intensamente,unicornio y más diferentes",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Luz + Cracker",
+    "description": "Diferentes efectos luces de colores y craker y cada uno diferentes efectos",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-074.webp",
+    "alt": "Vecindad del chavo, intensamente,unicornio y más diferentes",
+    "inStock": true
+  },
+  {
+    "id": "elo-075",
+    "name": "Ollitas de luz",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "12 pzas",
+    "description": "Con 12 pzas",
+    "pricePiece": 23,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-075.webp",
+    "alt": "Ollitas de luz",
+    "inStock": true
+  },
+  {
+    "id": "elo-076",
+    "name": "Diferentes efectos con luz y colores y diamantina",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "Pirotecnia",
+    "description": "Efectos con luz y colores 🌈",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-076.webp",
+    "alt": "Diferentes efectos con luz y colores y diamantina",
+    "inStock": true
+  },
+  {
+    "id": "elo-077",
+    "name": "Cohete mediano tricolor",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "Pirotecnia",
+    "description": "Polvo negro",
+    "pricePiece": 135,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-077.webp",
+    "alt": "Cohete mediano tricolor",
+    "inStock": true
+  },
+  {
+    "id": "elo-078",
+    "name": "Luz de bengala caja $250 o de mano$ 280",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "100 pzas",
+    "description": "Con 100 pzas",
+    "pricePiece": 250,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-078.webp",
+    "alt": "Luz de bengala caja $250 o de mano$ 280",
+    "inStock": true
+  },
+  {
+    "id": "elo-079",
+    "name": "Luz Olímpica",
+    "category": "Solo Luz",
+    "badge": "Falta revisar · Duplicado",
+    "shots": "Pirotecnia",
+    "description": "Lluvia de luz para las Posadas",
+    "pricePiece": 160,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-079.webp",
+    "alt": "Luz Olímpica",
+    "inStock": true
+  },
+  {
+    "id": "elo-080",
+    "name": "Bara de silbato",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "144 pzs",
+    "description": "Con 144 pzs",
+    "pricePiece": 65,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-080.webp",
+    "alt": "Bara de silbato",
+    "inStock": true
+  },
+  {
+    "id": "elo-081",
+    "name": "cometin de luz fría o titanium",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "100 pzs",
+    "description": "100 pzs luz brillante no quema lluvia fría",
+    "pricePiece": 18,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-081.webp",
+    "alt": "cometin de luz fría o titanium",
+    "inStock": true
+  },
+  {
+    "id": "elo-082",
+    "name": "Baterias de luz y color",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "16 tiros",
+    "description": "16 tiros de craker con color",
+    "pricePiece": 100,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-082.webp",
+    "alt": "Baterias de luz y color",
+    "inStock": true
+  },
+  {
+    "id": "elo-083",
+    "name": "Algodón de humo 💨 de colores",
+    "category": "Solo Luz",
+    "badge": "Falta revisar · Duplicado",
+    "shots": "Humo color",
+    "description": "Humo al color de cada algodón",
+    "pricePiece": 40,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-083.webp",
+    "alt": "Algodón de humo 💨 de colores",
+    "inStock": true
+  },
+  {
+    "id": "elo-084",
+    "name": "Cometon morral",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "100 pzas",
+    "description": "Con 100 pzas",
+    "pricePiece": 80,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-084.webp",
+    "alt": "Cometon morral",
+    "inStock": true
+  },
+  {
+    "id": "elo-085",
+    "name": "Volcán de diamantina",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "50 pza",
+    "description": "50 pza o con 25 pza en 60",
+    "pricePiece": 100,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-085.webp",
+    "alt": "Volcán de diamantina",
+    "inStock": true
+  },
+  {
+    "id": "elo-086",
+    "name": "Trabuco Avengers",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "8 pzas",
+    "description": "Con 8 pzas",
+    "pricePiece": 40,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-086.webp",
+    "alt": "Trabuco Avengers",
+    "inStock": true
+  },
+  {
+    "id": "elo-087",
+    "name": "Cometa Jose",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "10 bolsitas",
+    "description": "10 bolsitas con 95 volador",
+    "pricePiece": 100,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-087.webp",
+    "alt": "Cometa Jose",
+    "inStock": true
+  },
+  {
+    "id": "elo-088",
+    "name": "Charrito volador",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Pirotecnia",
+    "description": "Tipo ovni",
+    "pricePiece": 50,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-088.webp",
+    "alt": "Charrito volador",
+    "inStock": true
+  },
+  {
+    "id": "elo-089",
+    "name": "Amongus y Bob esponja",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Pirotecnia",
+    "description": "Diferentes efectos",
+    "pricePiece": 40,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-089.webp",
+    "alt": "Amongus y Bob esponja",
+    "inStock": true
+  },
+  {
+    "id": "elo-090",
+    "name": "paletas de luz",
+    "category": "Juguetería Infantil",
+    "badge": "Falta revisar · Duplicado",
+    "shots": "Pirotecnia",
+    "description": "para los niños se pueden sostener",
+    "pricePiece": 25,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-090.webp",
+    "alt": "paletas de luz",
+    "inStock": true
+  },
+  {
+    "id": "elo-091",
+    "name": "Refresquitos",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "6 pzas",
+    "description": "Con 6 pzas",
+    "pricePiece": 30,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-091.webp",
+    "alt": "Refresquitos",
+    "inStock": true
+  },
+  {
+    "id": "elo-092",
+    "name": "Flash lighting",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "24 cajitas",
+    "description": "Con 24 cajitas de pzas",
+    "pricePiece": 140,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-092.webp",
+    "alt": "Flash lighting",
+    "inStock": true
+  },
+  {
+    "id": "elo-093",
+    "name": "Minions de colores",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Luz + Cracker",
+    "description": "De color con craker",
+    "pricePiece": 65,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-093.webp",
+    "alt": "Minions de colores",
+    "inStock": true
+  },
+  {
+    "id": "elo-094",
+    "name": "Mosaico bebe",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "20 pzas",
+    "description": "Con 20 pzas",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-094.webp",
+    "alt": "Mosaico bebe",
+    "inStock": true
+  },
+  {
+    "id": "elo-095",
+    "name": "Cometon",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "100 pzas",
+    "description": "Con 100 pzas",
+    "pricePiece": 50,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-095.webp",
+    "alt": "Cometon",
+    "inStock": true
+  },
+  {
+    "id": "elo-096",
+    "name": "Tamalitos",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "24 pzas",
+    "description": "Con 24 pzas",
+    "pricePiece": 40,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-096.webp",
+    "alt": "Tamalitos",
+    "inStock": true
+  },
+  {
+    "id": "elo-097",
+    "name": "varitas de craker",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "60 pzs",
+    "description": "60 pzs de craker",
+    "pricePiece": 75,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-097.webp",
+    "alt": "varitas de craker",
+    "inStock": true
+  },
+  {
+    "id": "elo-098",
+    "name": "Regalo de colores",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "10 pzas",
+    "description": "Con 10 pzas luces de colores y craker diamantina",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-098.webp",
+    "alt": "Regalo de colores",
+    "inStock": true
+  },
+  {
+    "id": "elo-099",
+    "name": "Misil grande o mediano",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "20 pzas",
+    "description": "Grande 20 pzas, mediano25 pzas",
+    "pricePiece": 250,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-099.webp",
+    "alt": "Misil grande o mediano",
+    "inStock": true
+  },
+  {
+    "id": "elo-100",
+    "name": "Paletas de Luz",
+    "category": "Solo Luz",
+    "badge": "Falta revisar · Duplicado",
+    "shots": "Luz fría",
+    "description": "Lluvia fria para niños pequeños",
+    "pricePiece": 55,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-100.webp",
+    "alt": "Paletas de Luz",
+    "inStock": true
+  },
+  {
+    "id": "elo-101",
+    "name": "Bomba 4 pulgadas",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "3 tiros",
+    "description": "Con 3 tiros",
+    "pricePiece": 550,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-101.webp",
+    "alt": "Bomba 4 pulgadas",
+    "inStock": true
+  },
+  {
+    "id": "elo-102",
+    "name": "Mini abanico",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "Pirotecnia",
+    "description": "Batería tipo trabuco",
+    "pricePiece": 90,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-102.webp",
+    "alt": "Mini abanico",
+    "inStock": true
+  },
+  {
+    "id": "elo-103",
+    "name": "Escupidores de color y craker",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "10 pzas",
+    "description": "Con 10 pzas cada uno",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-103.webp",
+    "alt": "Escupidores de color y craker",
+    "inStock": true
+  },
+  {
+    "id": "elo-104",
+    "name": "Huevos de lluvia fría",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "6 pzas",
+    "description": "No quema con 6 pzas",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-104.webp",
+    "alt": "Huevos de lluvia fría",
+    "inStock": true
+  },
+  {
+    "id": "elo-105",
+    "name": "Toro mediano maqueta",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Pirotecnia",
+    "description": "Pza",
+    "pricePiece": 230,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-105.webp",
+    "alt": "Toro mediano maqueta",
+    "inStock": true
+  },
+  {
+    "id": "elo-106",
+    "name": "Castillo mágico",
+    "category": "Baterías / Cakes",
+    "badge": "Batería / Aéreo",
+    "shots": "Pirotecnia",
+    "description": "Diferentes tiros tipo trabuco",
+    "pricePiece": 130,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-106.webp",
+    "alt": "Castillo mágico",
+    "inStock": true
+  },
+  {
+    "id": "elo-107",
+    "name": "Espanta suegras",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "10 pzas",
+    "description": "Con 10 pzas",
+    "pricePiece": 40,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-107.webp",
+    "alt": "Espanta suegras",
+    "inStock": true
+  },
+  {
+    "id": "elo-108",
+    "name": "Luciérnaga de color",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Pirotecnia",
+    "description": "Colores: verde, rojo, amarillo,rosa, morado",
+    "pricePiece": 50,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-108.webp",
+    "alt": "Luciérnaga de color",
+    "inStock": true
+  },
+  {
+    "id": "elo-109",
+    "name": "Refrescos o cervecitas de luz",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Luz + Cracker",
+    "description": "De luz y craker de Flor",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-109.webp",
+    "alt": "Refrescos o cervecitas de luz",
+    "inStock": true
+  },
+  {
+    "id": "elo-110",
+    "name": "Silbato especial",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "4 rollos",
+    "description": "Con 4 rollos de 12 pzas",
+    "pricePiece": 80,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-110.webp",
+    "alt": "Silbato especial",
+    "inStock": true
+  },
+  {
+    "id": "elo-111",
+    "name": "Mini cohetoncito",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "Pirotecnia",
+    "description": "Docena",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-111.webp",
+    "alt": "Mini cohetoncito",
+    "inStock": true
+  },
+  {
+    "id": "elo-112",
+    "name": "Camelia de luz",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "10 pzas",
+    "description": "Con 10 pzas",
+    "pricePiece": 12,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-112.webp",
+    "alt": "Camelia de luz",
+    "inStock": true
+  },
+  {
+    "id": "elo-113",
+    "name": "Billetes tipo botamicil",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "10 disparos",
+    "description": "10 disparos tipo botamicil",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-113.webp",
+    "alt": "Billetes tipo botamicil",
+    "inStock": true
+  },
+  {
+    "id": "elo-114",
+    "name": "Cracktarina",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "12 pzas",
+    "description": "Con 12 pzas",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-114.webp",
+    "alt": "Cracktarina",
+    "inStock": true
+  },
+  {
+    "id": "elo-115",
+    "name": "Blanco",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "Pirotecnia",
+    "description": "Polvo negro",
+    "pricePiece": 130,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-115.webp",
+    "alt": "Blanco",
+    "inStock": true
+  },
+  {
+    "id": "elo-116",
+    "name": "Cañón mediano",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "450 pzas",
+    "description": "Con 450 pzas",
+    "pricePiece": 150,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-116.webp",
+    "alt": "Cañón mediano",
+    "inStock": true
+  },
+  {
+    "id": "elo-117",
+    "name": "Paloma miniatura",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "250 pzas",
+    "description": "Con 250 pzas",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-117.webp",
+    "alt": "Paloma miniatura",
+    "inStock": true
+  },
+  {
+    "id": "elo-118",
+    "name": "Bolitas de Luz de colores adenocromo",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Pirotecnia",
+    "description": "Descripción pendiente.",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-118.webp",
+    "alt": "Bolitas de Luz de colores adenocromo",
+    "inStock": true
+  },
+  {
+    "id": "elo-119",
+    "name": "Mosaico jumbo",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "5 pzas",
+    "description": "Con 5 pzas",
+    "pricePiece": 55,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-119.webp",
+    "alt": "Mosaico jumbo",
+    "inStock": true
+  },
+  {
+    "id": "elo-120",
+    "name": "pistolita de lluvia fría",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "Luz fría",
+    "description": "lluvia fría para niños no quema",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-120.webp",
+    "alt": "pistolita de lluvia fría",
+    "inStock": true
+  },
+  {
+    "id": "elo-121",
+    "name": "Mini abejorro mixi",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "12 pzas",
+    "description": "Con 12 pzas",
+    "pricePiece": 75,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-121.webp",
+    "alt": "Mini abejorro mixi",
+    "inStock": true
+  },
+  {
+    "id": "elo-122",
+    "name": "Tanque de guerra",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "5 pzas",
+    "description": "Con 5 pzas",
+    "pricePiece": 60,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-122.webp",
+    "alt": "Tanque de guerra",
+    "inStock": true
+  },
+  {
+    "id": "elo-123",
+    "name": "Cometa serrano colores",
+    "category": "Solo Luz",
+    "badge": "Falta revisar · Duplicado",
+    "shots": "10 bolsitas",
+    "description": "10 bolsitas de 95 pzas",
+    "pricePiece": 120,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-123.webp",
+    "alt": "Cometa serrano colores",
+    "inStock": true
+  },
+  {
+    "id": "elo-124",
+    "name": "Escupidores de diamantina",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "12 pzas",
+    "description": "Rollo con 12 pzas",
+    "pricePiece": 45,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-124.webp",
+    "alt": "Escupidores de diamantina",
+    "inStock": true
+  },
+  {
+    "id": "elo-125",
+    "name": "Algodón de humo de colores",
+    "category": "Solo Luz",
+    "badge": "Falta revisar · Duplicado",
+    "shots": "Humo color",
+    "description": "Al color del algodón es el color del humo",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-125.webp",
+    "alt": "Algodón de humo de colores",
+    "inStock": true
+  },
+  {
+    "id": "elo-126",
+    "name": "Noche buena",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "Luz + Cracker",
+    "description": "Giratoria con craker y luego de colores",
+    "pricePiece": 35,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-126.webp",
+    "alt": "Noche buena",
+    "inStock": true
+  },
+  {
+    "id": "elo-127",
+    "name": "Catarina y tortugas",
+    "category": "Juguetería Infantil",
+    "badge": "Juguetería Infantil",
+    "shots": "4 pzas",
+    "description": "Con 4 pzas",
+    "pricePiece": 50,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-127.webp",
+    "alt": "Catarina y tortugas",
+    "inStock": true
+  },
+  {
+    "id": "elo-128",
+    "name": "Luz Olímpica #12",
+    "category": "Solo Luz",
+    "badge": "Falta revisar · Duplicado",
+    "shots": "25 cajitas",
+    "description": "Lluvia de luz para las Posadas con 25 cajitas",
+    "pricePiece": 210,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-128.webp",
+    "alt": "Luz Olímpica #12",
+    "inStock": true
+  },
+  {
+    "id": "elo-129",
+    "name": "Paloma grande",
+    "category": "Trueno",
+    "badge": "Trueno",
+    "shots": "100 pzas",
+    "description": "Con 100 pzas",
+    "pricePiece": 90,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-129.webp",
+    "alt": "Paloma grande",
+    "inStock": true
+  },
+  {
+    "id": "elo-130",
+    "name": "vara roncadora",
+    "category": "Solo Luz",
+    "badge": "Solo Luz",
+    "shots": "Pirotecnia",
+    "description": "varita silba y echa luz",
+    "pricePiece": 230,
+    "pricePack": null,
+    "packLabel": "Paquete",
+    "image": "./img/cat-130.webp",
+    "alt": "vara roncadora",
     "inStock": true
   }
 ];
 
 /* 3. PAQUETES ARMADOS (COMBOS DE 1 CLIC) */
-const COMBOS = [
+let COMBOS = [
   {
     id: 'combo-familiar',
     name: 'Pack Familiar Infantil',
@@ -848,7 +1953,7 @@ const dom = {
 
 /* 5. UTILIDADES */
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const money = (n) => `$${Number(n).toLocaleString('es-MX')} ${STORE.currency}`;
+const money = (n) => (Number(n) > 0 ? `${Number(n).toLocaleString('es-MX')} ${STORE.currency}` : 'Cotizar');
 const waUrl = (msg) => {
   const raw = String(STORE.whatsapp || '').trim();
   const phone = /^\{\{.*\}\}$/.test(raw) ? raw : raw.replace(/\D/g, '');
@@ -863,10 +1968,8 @@ const announce = (txt) => {
 /* 6. INYECCIÓN DE DATOS DESDE `STORE` */
 function hydrateStore() {
   const map = {
-    '[data-store-name]': STORE.name,
+    '[data-store-name]': 'RAMSES',
     '[data-store-hours]': STORE.hours,
-    '[data-store-rating]': STORE.rating,
-    '[data-store-reviews]': STORE.reviews,
     '[data-store-address-street], [data-store-address-short]': STORE.address
   };
   Object.entries(map).forEach(([sel, val]) => {
@@ -876,6 +1979,222 @@ function hydrateStore() {
   if (mapsLink) mapsLink.href = STORE.mapsLink;
   const year = $('current-year');
   if (year) year.textContent = String(new Date().getFullYear());
+}
+
+
+/* 6B. SINCRONIZACIÓN CON GOOGLE SHEETS / APPS SCRIPT (JSON + CSV + CACHÉ + RESPALDO) */
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+  const clean = String(text || '').replace(/^\uFEFF/, '');
+
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (inQuotes) {
+      if (ch === '"' && clean[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(field.trim());
+      field = '';
+    } else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && clean[i + 1] === '\n') i++;
+      row.push(field.trim());
+      if (row.some((c) => c !== '')) rows.push(row);
+      row = [];
+      field = '';
+    } else {
+      field += ch;
+    }
+  }
+  if (field !== '' || row.length > 0) {
+    row.push(field.trim());
+    if (row.some((c) => c !== '')) rows.push(row);
+  }
+  return rows;
+}
+
+function csvToObjects(csvText) {
+  const rows = parseCsv(csvText);
+  if (rows.length < 2) return [];
+  const headers = rows[0].map((h) => h.toLowerCase().trim());
+  return rows.slice(1).map((cols) => {
+    const obj = {};
+    headers.forEach((h, idx) => { obj[h] = cols[idx] ?? ''; });
+    return obj;
+  });
+}
+
+function normalizeRowKeys(row) {
+  if (!row || typeof row !== 'object') return {};
+  const out = {};
+  Object.entries(row).forEach(([k, v]) => {
+    out[String(k).toLowerCase().trim()] = v;
+  });
+  return out;
+}
+
+function tableToObjects(table) {
+  if (!Array.isArray(table) || table.length === 0) return [];
+  if (Array.isArray(table[0])) {
+    if (table.length < 2) return [];
+    const headers = table[0].map((h) => String(h).toLowerCase().trim());
+    return table.slice(1).map((cols) => {
+      const obj = {};
+      headers.forEach((h, idx) => { obj[h] = cols[idx] ?? ''; });
+      return obj;
+    });
+  }
+  return table.map(normalizeRowKeys);
+}
+
+function parseBool(val, defaultVal = true) {
+  if (typeof val === 'boolean') return val;
+  const s = String(val ?? '').trim().toUpperCase();
+  if (!s) return defaultVal;
+  return !['NO', 'FALSE', '0', 'INACTIVO', 'AGOTADO'].includes(s);
+}
+
+function parsePrice(val) {
+  if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+  const cleaned = String(val ?? '').replace(/[^0-9.]/g, '');
+  const num = Number(cleaned);
+  return Number.isFinite(num) ? num : 0;
+}
+
+function resolveProductImage(rawImg, fallbackIndex) {
+  const img = String(rawImg || '').trim();
+  if (!img) return `./img/cat-${String(fallbackIndex + 1).padStart(3, '0')}.webp`;
+  if (/^https?:\/\//i.test(img) || img.startsWith('./') || img.startsWith('/')) return img;
+  return `./img/${img}`;
+}
+
+function mapProductRow(rawRow, idx) {
+  const row = normalizeRowKeys(rawRow);
+  if (!parseBool(row.activo, true)) return null;
+  const name = String(row.nombre || row.producto || row.name || '').trim();
+  if (!name) return null;
+  const pricePiece = parsePrice(row.precio_pieza ?? row.precio ?? row['precio mxn'] ?? row.pricepiece ?? row.price);
+  const pricePack = parsePrice(row.precio_paquete ?? row.pricepack);
+  return {
+    id: String(row.id || `elo-${String(idx + 1).padStart(3, '0')}`).trim(),
+    name,
+    category: String(row.categoria || row.category || 'Juguetería Infantil').trim(),
+    badge: String(row.etiqueta || row.badge || 'Disponible').trim(),
+    shots: String(row.efecto || row.shots || 'Pirotecnia').trim(),
+    description: String(row.descripcion || row['descripción / piezas'] || row.description || '').trim(),
+    pricePiece,
+    pricePack: pricePack > 0 ? pricePack : null,
+    packLabel: String(row.unidad_paquete || row.packlabel || 'Paquete').trim(),
+    image: resolveProductImage(row.imagen || row.image, idx),
+    alt: name,
+    inStock: parseBool(row.en_stock ?? row.instock ?? row.stock, true)
+  };
+}
+
+function mapComboRow(rawRow, idx) {
+  const row = normalizeRowKeys(rawRow);
+  if (!parseBool(row.activo, true)) return null;
+  const name = String(row.nombre || row.name || '').trim();
+  if (!name) return null;
+  const rawItems = String(row.incluye || row.itemslist || '').trim();
+  const itemsList = Array.isArray(row.itemslist)
+    ? row.itemslist
+    : (rawItems ? rawItems.split(/[;\n]+/).map((s) => s.trim()).filter(Boolean) : []);
+  return {
+    id: String(row.id || `combo-${idx + 1}`).trim(),
+    name,
+    subtitle: String(row.subtitulo || row.subtitle || '').trim(),
+    badge: String(row.etiqueta || row.badge || 'Paquete').trim(),
+    price: parsePrice(row.precio ?? row.price),
+    featured: parseBool(row.destacado ?? row.featured, false),
+    itemsList
+  };
+}
+
+function parseAppsScriptPayload(rawText) {
+  const txt = String(rawText || '').trim();
+  if (!txt || txt.startsWith('<')) return null; // Ignora respuestas HTML (ej. 403 acceso denegado)
+  if (txt.startsWith('{') || txt.startsWith('[')) {
+    const data = JSON.parse(txt);
+    if (Array.isArray(data)) {
+      return { products: tableToObjects(data).map(mapProductRow).filter(Boolean), combos: null };
+    }
+    const norm = normalizeRowKeys(data);
+    const prodList = norm.productos || norm.products || norm.data || norm.items || norm.rows;
+    const comboList = norm.paquetes || norm.combos;
+    return {
+      products: Array.isArray(prodList) ? tableToObjects(prodList).map(mapProductRow).filter(Boolean) : null,
+      combos: Array.isArray(comboList) ? tableToObjects(comboList).map(mapComboRow).filter(Boolean) : null
+    };
+  }
+  const csvRows = csvToObjects(txt).map(mapProductRow).filter(Boolean);
+  return csvRows.length ? { products: csvRows, combos: null } : null;
+}
+
+function buildSheetCsvUrl(sheetId, sheetName) {
+  return `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
+}
+
+async function loadCatalogFromSheet() {
+  const scriptUrl = String(SHEET_CONFIG.appsScriptUrl || '').trim();
+  const sheetId = String(SHEET_CONFIG.spreadsheetId || '').trim();
+  if (!scriptUrl && !sheetId) return;
+
+  const cached = getStore(SHEET_CONFIG.cacheKey, null);
+  if (cached && Array.isArray(cached.products) && cached.products.length) {
+    PRODUCTS = cached.products;
+    if (Array.isArray(cached.combos) && cached.combos.length) COMBOS = cached.combos;
+    renderProducts();
+    renderCombos();
+    if (Date.now() - (cached.ts || 0) < SHEET_CONFIG.cacheTtlMs) return;
+  }
+
+  try {
+    let nextProducts = null;
+    let nextCombos = null;
+
+    if (scriptUrl) {
+      const res = await fetch(scriptUrl, { cache: 'no-store' });
+      if (res.ok) {
+        const parsed = parseAppsScriptPayload(await res.text());
+        if (parsed?.products?.length) nextProducts = parsed.products;
+        if (parsed?.combos?.length) nextCombos = parsed.combos;
+      }
+    } else if (sheetId) {
+      const [prodRes, comboRes] = await Promise.allSettled([
+        fetch(buildSheetCsvUrl(sheetId, SHEET_CONFIG.productsSheetName), { cache: 'no-store' }),
+        fetch(buildSheetCsvUrl(sheetId, SHEET_CONFIG.combosSheetName), { cache: 'no-store' })
+      ]);
+      if (prodRes.status === 'fulfilled' && prodRes.value.ok) {
+        const parsed = csvToObjects(await prodRes.value.text()).map(mapProductRow).filter(Boolean);
+        if (parsed.length) nextProducts = parsed;
+      }
+      if (comboRes.status === 'fulfilled' && comboRes.value.ok) {
+        const parsed = csvToObjects(await comboRes.value.text()).map(mapComboRow).filter(Boolean);
+        if (parsed.length) nextCombos = parsed;
+      }
+    }
+
+    if (nextProducts || nextCombos) {
+      if (nextProducts) PRODUCTS = nextProducts;
+      if (nextCombos) COMBOS = nextCombos;
+      setStore(SHEET_CONFIG.cacheKey, { ts: Date.now(), products: PRODUCTS, combos: COMBOS });
+      renderProducts();
+      renderCombos();
+    }
+  } catch {
+    // Mantiene respaldo local sin interrumpir la tienda
+  }
 }
 
 /* 7. CATÁLOGO Y FILTROS SINCRONIZADOS */
@@ -897,8 +2216,9 @@ function renderProducts() {
     const off = p.inStock ? '' : 'disabled';
     return `<article class="product-card" data-product-id="${esc(p.id)}">
       <div class="product-media">
-        <img src="${esc(p.image)}" alt="${esc(p.alt)}" width="800" height="600" loading="lazy" decoding="async" />
-        <span class="tech-badge">${esc(p.badge)}</span>
+        <img src="${esc(p.image)}" alt="${esc(p.alt)}" width="800" height="600" loading="lazy" decoding="async" data-img-index="0" onerror="this.onerror=null;this.src='./img/logo-ramses-emblem.webp';" />
+        ${p.image2 ? `<button type="button" class="photo-switch-btn" data-action="switch-photo" data-id="${esc(p.id)}" title="Ver segunda imagen">Foto 1/2 ↻</button>` : ''}
+        <span class="tech-badge ${/falta revisar/i.test(p.badge) ? 'tech-badge--review' : ''}">${esc(p.badge)}</span>
         ${p.inStock ? '' : '<span class="stock-badge">Agotado</span>'}
       </div>
       <div class="product-body">
@@ -907,10 +2227,10 @@ function renderProducts() {
           <h3 class="product-title">${esc(p.name)}</h3>
           ${p.description ? `<p class="product-desc">${esc(p.description)}</p>` : ''}
         </div>
-        <div class="presentation-toggle" role="group" aria-label="Presentación de ${esc(p.name)}">
+        ${p.pricePack ? `<div class="presentation-toggle" role="group" aria-label="Presentación de ${esc(p.name)}">
           <button type="button" class="toggle-btn ${mode === 'piece' ? 'is-selected' : ''}" data-action="mode" data-mode="piece" data-id="${esc(p.id)}" aria-pressed="${mode === 'piece'}" ${off}>Pieza</button>
-          <button type="button" class="toggle-btn ${mode === 'pack' ? 'is-selected' : ''}" data-action="mode" data-mode="pack" data-id="${esc(p.id)}" aria-pressed="${mode === 'pack'}" ${p.inStock && p.pricePack ? '' : 'disabled'}>Paquete</button>
-        </div>
+          <button type="button" class="toggle-btn ${mode === 'pack' ? 'is-selected' : ''}" data-action="mode" data-mode="pack" data-id="${esc(p.id)}" aria-pressed="${mode === 'pack'}" ${off}>${esc(p.packLabel || 'Paquete')}</button>
+        </div>` : ''}
         <div class="product-footer">
           <div class="price-block">
             <span class="price-amount" data-price-display>${money(price)}</span>
@@ -1129,7 +2449,14 @@ function bindEvents() {
     const product = PRODUCTS.find((p) => p.id === id);
     if (!product) return;
 
-    if (action === 'mode') {
+    if (action === 'switch-photo' && product.image2) {
+      const card = btn.closest('.product-card');
+      const imgEl = card.querySelector('.product-media img');
+      const nextIdx = imgEl.dataset.imgIndex === '1' ? '0' : '1';
+      imgEl.dataset.imgIndex = nextIdx;
+      imgEl.src = nextIdx === '1' ? product.image2 : product.image;
+      btn.textContent = nextIdx === '1' ? 'Foto 2/2 ↻' : 'Foto 1/2 ↻';
+    } else if (action === 'mode') {
       const activeMode = mode === 'pack' && product.pricePack ? 'pack' : 'piece';
       state.modes[id] = activeMode;
       const card = btn.closest('.product-card');
@@ -1208,4 +2535,5 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCombos();
   renderCart();
   bindEvents();
+  loadCatalogFromSheet();
 });
