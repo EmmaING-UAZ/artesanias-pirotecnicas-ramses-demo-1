@@ -769,10 +769,20 @@ a {
 .product-footer {
   margin-top: auto;
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.product-price-row {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-top: 4px;
+}
+
+.card-qty-control {
+  flex-shrink: 0;
 }
 
 .price-block {
@@ -1188,7 +1198,6 @@ a {
   min-height: 320px;
   height: 100%;
   border: 0;
-  filter: grayscale(100%) invert(92%) contrast(85%);
 }
 
 /* ==========================================================================

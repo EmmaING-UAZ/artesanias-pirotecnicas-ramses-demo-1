@@ -1912,8 +1912,12 @@ const state = {
   category: 'Todos',
   query: '',
   modes: {},
+  cardQtys: {},
   cart: Array.isArray(getStore(CART_KEY, [])) ? getStore(CART_KEY, []) : [],
-  deliveryMethod: getStore(DELIVERY_KEY, 'Recoger en Local 260'),
+  deliveryMethod: (() => {
+    const saved = getStore(DELIVERY_KEY, 'Recoger en Local 260');
+    return saved === 'Coordinar mayoreo / envío' ? 'Coordinar mayoreo' : saved;
+  })(),
   lastFocused: null
 };
 
@@ -2232,11 +2236,18 @@ function renderProducts() {
           <button type="button" class="toggle-btn ${mode === 'pack' ? 'is-selected' : ''}" data-action="mode" data-mode="pack" data-id="${esc(p.id)}" aria-pressed="${mode === 'pack'}" ${off}>${esc(p.packLabel || 'Paquete')}</button>
         </div>` : ''}
         <div class="product-footer">
-          <div class="price-block">
-            <span class="price-amount" data-price-display>${money(price)}</span>
-            <span class="price-unit" data-unit-display>${esc(unit)}</span>
+          <div class="product-price-row">
+            <div class="price-block">
+              <span class="price-amount" data-price-display>${money(price)}</span>
+              <span class="price-unit" data-unit-display>${esc(unit)}</span>
+            </div>
+            <div class="qty-control card-qty-control" aria-label="Cantidad para ${esc(p.name)}">
+              <button type="button" class="qty-btn" data-action="card-dec" data-id="${esc(p.id)}" aria-label="Disminuir cantidad" ${off}>−</button>
+              <span class="qty-value" data-card-qty>${state.cardQtys[p.id] || 1}</span>
+              <button type="button" class="qty-btn" data-action="card-inc" data-id="${esc(p.id)}" aria-label="Aumentar cantidad" ${off}>+</button>
+            </div>
           </div>
-          <button type="button" class="add-btn" data-action="add-product" data-id="${esc(p.id)}" aria-label="Agregar ${esc(p.name)} al carrito" ${off}>${p.inStock ? '+ Agregar' : 'Agotado'}</button>
+          <button type="button" class="add-btn btn-full" data-action="add-product" data-id="${esc(p.id)}" aria-label="Agregar ${esc(p.name)} al carrito" ${off}>${p.inStock ? '+ Agregar' : 'Agotado'}</button>
         </div>
       </div>
     </article>`;
@@ -2286,10 +2297,11 @@ function renderCombos() {
 }
 
 /* 9. CARRITO, LOCALSTORAGE Y WHATSAPP */
-function addToCart(entry) {
+function addToCart(entry, qty = 1) {
+  const addQty = Math.max(1, Number(qty) || 1);
   const existing = state.cart.find((i) => i.key === entry.key);
-  if (existing) existing.qty += 1;
-  else state.cart.push({ ...entry, qty: 1 });
+  if (existing) existing.qty += addQty;
+  else state.cart.push({ ...entry, qty: addQty });
   setStore(CART_KEY, state.cart);
   renderCart();
   if (dom.headerCartCount) {
@@ -2297,7 +2309,7 @@ function addToCart(entry) {
     void dom.headerCartCount.offsetWidth;
     dom.headerCartCount.classList.add('is-popping');
   }
-  announce(`Agregado al carrito: ${entry.name} (${entry.presentationLabel})`);
+  announce(`Agregado al carrito: ${addQty}x ${entry.name} (${entry.presentationLabel})`);
 }
 
 function flashBtn(btn, defaultLabel) {
@@ -2456,6 +2468,13 @@ function bindEvents() {
       imgEl.dataset.imgIndex = nextIdx;
       imgEl.src = nextIdx === '1' ? product.image2 : product.image;
       btn.textContent = nextIdx === '1' ? 'Foto 2/2 ↻' : 'Foto 1/2 ↻';
+    } else if ((action === 'card-inc' || action === 'card-dec') && product.inStock) {
+      const current = state.cardQtys[id] || 1;
+      const nextQty = action === 'card-inc' ? current + 1 : Math.max(1, current - 1);
+      state.cardQtys[id] = nextQty;
+      const card = btn.closest('.product-card');
+      const qtyEl = card.querySelector('[data-card-qty]');
+      if (qtyEl) qtyEl.textContent = String(nextQty);
     } else if (action === 'mode') {
       const activeMode = mode === 'pack' && product.pricePack ? 'pack' : 'piece';
       state.modes[id] = activeMode;
@@ -2469,6 +2488,7 @@ function bindEvents() {
       card.querySelector('[data-unit-display]').textContent = activeMode === 'pack' ? product.packLabel : 'Por pieza';
     } else if (action === 'add-product' && product.inStock) {
       const activeMode = state.modes[id] === 'pack' && product.pricePack ? 'pack' : 'piece';
+      const qtyToAdd = state.cardQtys[id] || 1;
       addToCart({
         key: `${product.id}::${activeMode}`,
         id: product.id,
@@ -2476,7 +2496,11 @@ function bindEvents() {
         presentation: activeMode,
         presentationLabel: activeMode === 'pack' ? product.packLabel : 'Pieza',
         unitPrice: activeMode === 'pack' ? product.pricePack : product.pricePiece
-      });
+      }, qtyToAdd);
+      state.cardQtys[id] = 1;
+      const card = btn.closest('.product-card');
+      const qtyEl = card?.querySelector('[data-card-qty]');
+      if (qtyEl) qtyEl.textContent = '1';
       flashBtn(btn, '+ Agregar');
     }
   });
@@ -2524,7 +2548,7 @@ function bindEvents() {
   if (dom.mapContainer && 'IntersectionObserver' in window && /^https?:\/\//i.test(String(STORE.mapsEmbedUrl || '').trim())) {
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) { mountMap(); observer.disconnect(); }
-    }, { rootMargin: '150px' });
+    }, { rootMargin: '600px' });
     observer.observe(dom.mapContainer);
   }
 }
