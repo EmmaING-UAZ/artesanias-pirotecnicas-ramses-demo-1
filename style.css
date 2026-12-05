@@ -630,8 +630,8 @@ a {
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .product-card {
@@ -1508,6 +1508,7 @@ a {
 @media (min-width: 640px) {
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .safety-grid {
@@ -1725,6 +1726,59 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+@media (max-width: 639px) {
+  .product-body {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .product-cat {
+    font-size: 0.7rem;
+  }
+
+  .product-title {
+    font-size: 0.92rem;
+    line-height: 1.22;
+  }
+
+  .product-desc {
+    font-size: 0.76rem;
+  }
+
+  .tech-badge {
+    top: 6px;
+    left: 6px;
+    padding: 3px 7px;
+    font-size: 0.64rem;
+  }
+
+  .product-price-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .price-amount {
+    font-size: 1.08rem;
+  }
+
+  .card-qty-control {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .card-qty-control .qty-btn {
+    flex: 1;
+    height: 32px;
+  }
+
+  .add-btn {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
 }
 
 /* ==========================================================================
