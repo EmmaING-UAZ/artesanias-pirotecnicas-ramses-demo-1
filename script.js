@@ -1910,9 +1910,13 @@ const setStore = (key, val) => {
   try { localStorage.setItem(key, JSON.stringify(val)); } catch { /* noop */ }
 };
 
+const PAGE_SIZE = 16;
+const LOAD_STEP = 24;
+
 const state = {
   category: 'Todos',
   query: '',
+  visibleLimit: PAGE_SIZE,
   modes: {},
   cardQtys: {},
   cart: Array.isArray(getStore(CART_KEY, [])) ? getStore(CART_KEY, []) : [],
@@ -1932,6 +1936,8 @@ const dom = {
   productGrid: $('product-grid'),
   catalogCount: $('catalog-count'),
   catalogEmpty: $('catalog-empty'),
+  catalogMoreWrap: $('catalog-more-wrap'),
+  loadMoreBtn: $('load-more-btn'),
   resetFiltersBtn: $('reset-filters-btn'),
   combosGrid: $('combos-grid'),
   openCartBtn: $('open-cart-btn'),
@@ -2153,17 +2159,29 @@ function buildSheetCsvUrl(sheetId, sheetName, gid) {
   return gid ? `${base}&gid=${encodeURIComponent(gid)}` : `${base}&sheet=${encodeURIComponent(sheetName)}`;
 }
 
+function catalogSignature(list) {
+  return (Array.isArray(list) ? list : [])
+    .map((p) => `${p.id}|${p.name}|${p.category}|${p.badge}|${p.shots}|${p.description}|${p.pricePiece}|${p.pricePack}|${p.inStock}|${p.image}`)
+    .join('\n');
+}
+
 async function loadCatalogFromSheet() {
   const scriptUrl = String(SHEET_CONFIG.appsScriptUrl || '').trim();
   const sheetId = String(SHEET_CONFIG.spreadsheetId || '').trim();
   if (!scriptUrl && !sheetId) return;
 
+  const currentProdSig = catalogSignature(PRODUCTS);
   const cached = getStore(SHEET_CONFIG.cacheKey, null);
   if (cached && Array.isArray(cached.products) && cached.products.length) {
-    PRODUCTS = cached.products;
-    if (Array.isArray(cached.combos) && cached.combos.length) COMBOS = cached.combos;
-    renderProducts();
-    renderCombos();
+    const cachedSig = catalogSignature(cached.products);
+    if (cachedSig !== currentProdSig) {
+      PRODUCTS = cached.products;
+      renderProducts();
+    }
+    if (Array.isArray(cached.combos) && cached.combos.length) {
+      COMBOS = cached.combos;
+      renderCombos();
+    }
     if (Date.now() - (cached.ts || 0) < SHEET_CONFIG.cacheTtlMs) return;
   }
 
@@ -2199,12 +2217,24 @@ async function loadCatalogFromSheet() {
       }
     }
 
-    if (nextProducts || nextCombos) {
-      if (nextProducts) PRODUCTS = nextProducts;
-      if (nextCombos) COMBOS = nextCombos;
+    const prevSig = catalogSignature(PRODUCTS);
+    const prevCombosJson = JSON.stringify(COMBOS);
+    let productsChanged = false;
+    let combosChanged = false;
+
+    if (nextProducts && catalogSignature(nextProducts) !== prevSig) {
+      PRODUCTS = nextProducts;
+      productsChanged = true;
+    }
+    if (nextCombos && JSON.stringify(nextCombos) !== prevCombosJson) {
+      COMBOS = nextCombos;
+      combosChanged = true;
+    }
+
+    if (productsChanged || combosChanged) {
       setStore(SHEET_CONFIG.cacheKey, { ts: Date.now(), products: PRODUCTS, combos: COMBOS });
-      renderProducts();
-      renderCombos();
+      if (productsChanged) renderProducts();
+      if (combosChanged) renderCombos();
     }
   } catch {
     // Mantiene respaldo local sin interrumpir la tienda
@@ -2219,18 +2249,29 @@ function renderProducts() {
     return !q || `${p.name} ${p.category} ${p.badge} ${p.shots} ${p.description || ''}`.toLowerCase().includes(q);
   });
 
-  dom.catalogCount.textContent = `${items.length} ${items.length === 1 ? 'producto' : 'productos'}`;
+  const visibleItems = items.slice(0, state.visibleLimit);
+  const remaining = items.length - visibleItems.length;
+
+  dom.catalogCount.textContent = remaining > 0
+    ? `Mostrando ${visibleItems.length} de ${items.length} productos`
+    : `${items.length} ${items.length === 1 ? 'producto' : 'productos'}`;
   dom.catalogEmpty.hidden = items.length > 0;
+  if (dom.catalogMoreWrap) {
+    dom.catalogMoreWrap.hidden = remaining <= 0;
+    if (dom.loadMoreBtn && remaining > 0) {
+      dom.loadMoreBtn.textContent = `Ver más productos (${remaining} restantes)`;
+    }
+  }
   if (!items.length) { dom.productGrid.innerHTML = ''; return; }
 
-  dom.productGrid.innerHTML = items.map((p) => {
+  dom.productGrid.innerHTML = visibleItems.map((p) => {
     const mode = state.modes[p.id] === 'pack' && p.pricePack ? 'pack' : 'piece';
     const price = mode === 'pack' ? p.pricePack : p.pricePiece;
     const unit = mode === 'pack' ? p.packLabel : 'Por pieza';
     const off = p.inStock ? '' : 'disabled';
     return `<article class="product-card" data-product-id="${esc(p.id)}">
       <div class="product-media">
-        <img src="${esc(p.image)}" alt="${esc(p.alt)}" width="800" height="600" loading="lazy" decoding="async" data-img-index="0" onerror="this.onerror=null;this.src='./img/logo-ramses-emblem.webp';" />
+        <img src="${esc(p.image)}" alt="${esc(p.alt)}" width="480" height="360" loading="lazy" decoding="async" data-img-index="0" onerror="this.onerror=null;this.src='./img/logo-ramses-emblem.webp';" />
         ${p.image2 ? `<button type="button" class="photo-switch-btn" data-action="switch-photo" data-id="${esc(p.id)}" title="Ver segunda imagen">Foto 1/2 ↻</button>` : ''}
         ${p.badge ? `<span class="tech-badge ${/falta revisar/i.test(p.badge) ? 'tech-badge--review' : ''}">${esc(p.badge)}</span>` : ''}
         ${p.inStock ? '' : '<span class="stock-badge">Agotado</span>'}
@@ -2272,6 +2313,7 @@ function scrollToCatalogIfNeeded() {
 
 function setSearchQuery(value, fromHeader) {
   state.query = value;
+  state.visibleLimit = PAGE_SIZE;
   if (dom.headerSearch && dom.headerSearch.value !== value) dom.headerSearch.value = value;
   if (dom.catalogSearch && dom.catalogSearch.value !== value) dom.catalogSearch.value = value;
   renderProducts();
@@ -2280,6 +2322,7 @@ function setSearchQuery(value, fromHeader) {
 
 function setCategory(cat) {
   state.category = cat;
+  state.visibleLimit = PAGE_SIZE;
   dom.categoryPills.querySelectorAll('.filter-pill').forEach((pill) => {
     const active = pill.dataset.category === cat;
     pill.classList.toggle('is-active', active);
@@ -2463,6 +2506,11 @@ function bindEvents() {
     if (pill?.dataset.category) setCategory(pill.dataset.category);
   });
   dom.resetFiltersBtn?.addEventListener('click', () => { setSearchQuery('', false); setCategory('Todos'); });
+  dom.loadMoreBtn?.addEventListener('click', () => {
+    state.visibleLimit += LOAD_STEP;
+    renderProducts();
+    announce(`Mostrando hasta ${state.visibleLimit} productos`);
+  });
 
   dom.productGrid.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-action]');
@@ -2556,10 +2604,13 @@ function bindEvents() {
   dom.loadMapBtn?.addEventListener('click', mountMap);
 
   if (dom.mapContainer && 'IntersectionObserver' in window && /^https?:\/\//i.test(String(STORE.mapsEmbedUrl || '').trim())) {
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) { mountMap(); observer.disconnect(); }
-    }, { rootMargin: '600px' });
-    observer.observe(dom.mapContainer);
+    const startMapObserver = () => {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) { mountMap(); observer.disconnect(); }
+      }, { rootMargin: '50px' });
+      observer.observe(dom.mapContainer);
+    };
+    window.addEventListener('scroll', startMapObserver, { once: true, passive: true });
   }
 }
 

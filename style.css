@@ -217,12 +217,12 @@ a {
 }
 
 .btn-whatsapp {
-  background-color: #16A34A;
+  background-color: #15803D;
   color: #FFFFFF;
 }
 
 .btn-whatsapp:hover:not(:disabled) {
-  background-color: #15803D;
+  background-color: #166534;
 }
 
 .btn-sm {
@@ -292,9 +292,7 @@ a {
   top: 0;
   z-index: 60;
   height: var(--header-h);
-  background: rgba(9, 9, 11, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(14, 11, 26, 0.96);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -527,9 +525,7 @@ a {
   position: sticky;
   top: var(--header-h);
   z-index: 50;
-  background: rgba(9, 9, 11, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(14, 11, 26, 0.96);
   border-bottom: 1px solid var(--border-subtle);
   padding-block: 10px;
 }
@@ -641,6 +637,8 @@ a {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 380px;
   transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
@@ -868,22 +866,14 @@ a {
   border: 1px solid var(--border-subtle);
 }
 
-/* Borde degradado animado en puro CSS para combo featured: true */
+/* Borde degradado estático para combo featured: true */
 .combo-card--featured {
   border-color: transparent;
   background:
     linear-gradient(var(--bg-surface), var(--bg-surface)) padding-box,
     linear-gradient(120deg, var(--color-accent), var(--color-gold), var(--color-accent)) border-box;
   border: 2px solid transparent;
-  background-size: 100% 100%, 220% 220%;
-  animation: combo-border-shift 4.5s linear infinite;
   box-shadow: var(--shadow-glow);
-}
-
-@keyframes combo-border-shift {
-  0% { background-position: 0 0, 0% 50%; }
-  50% { background-position: 0 0, 100% 50%; }
-  100% { background-position: 0 0, 0% 50%; }
 }
 
 .combo-top {
@@ -1148,6 +1138,19 @@ a {
   color: var(--color-gold);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.catalog-more-wrap {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.combos-section,
+.safety-section,
+.location-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 420px;
 }
 
 .location-actions {
@@ -1720,6 +1723,19 @@ a {
 .local-card-mini span {
   font-size: 0.84rem;
   color: var(--text-secondary);
+}
+
+.catalog-more-wrap {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.combos-section,
+.safety-section,
+.location-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 420px;
 }
 
 .location-actions {

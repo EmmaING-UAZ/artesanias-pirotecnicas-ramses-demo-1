@@ -26,10 +26,32 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://docs.google.com" />
+  <link
+    rel="preload"
+    as="image"
+    href="./img/logo-ramses-banner.webp"
+    imagesrcset="./img/logo-ramses-banner-480.webp 480w, ./img/logo-ramses-banner.webp 760w"
+    imagesizes="(max-width: 899px) 92vw, 500px"
+    fetchpriority="high"
+  />
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+  />
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
   />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
 
   <script type="application/ld+json">
   {
@@ -76,6 +98,7 @@
           class="brand-emblem"
           width="42"
           height="42"
+          decoding="async"
         />
         <span class="brand-text">
           <span class="brand-sub">Artesanías Pirotécnicas</span>
@@ -110,7 +133,7 @@
           type="button"
           id="open-cart-btn"
           class="cart-trigger"
-          aria-label="Abrir carrito de pedido"
+          aria-label="Carrito de pedido"
           aria-controls="cart-drawer"
           aria-expanded="false"
         >
@@ -152,11 +175,14 @@
         <div class="hero-logo-frame">
           <img
             src="./img/logo-ramses-banner.webp"
+            srcset="./img/logo-ramses-banner-480.webp 480w, ./img/logo-ramses-banner.webp 760w"
+            sizes="(max-width: 899px) 92vw, 500px"
             alt="Logo oficial Artesanías Pirotécnicas RAMSES — Mercado de San Pablito Local 260 y 285"
             class="hero-logo-banner"
-            width="1024"
-            height="558"
+            width="760"
+            height="414"
             fetchpriority="high"
+            decoding="async"
           />
         </div>
       </div>
@@ -213,6 +239,10 @@
 
         <div id="product-grid" class="product-grid">
           <!-- Tarjetas inyectadas dinámicamente por script.js -->
+        </div>
+
+        <div id="catalog-more-wrap" class="catalog-more-wrap" hidden>
+          <button type="button" id="load-more-btn" class="btn btn-secondary">Ver más productos</button>
         </div>
 
         <div id="catalog-empty" class="empty-state" hidden>
@@ -365,6 +395,8 @@
             class="footer-emblem"
             width="48"
             height="48"
+            loading="lazy"
+            decoding="async"
           />
           <div>
             <strong>Artesanías Pirotécnicas RAMSES</strong>
