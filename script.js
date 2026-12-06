@@ -1804,6 +1804,7 @@ let PRODUCTS = [
     "pricePack": null,
     "packLabel": "Paquete",
     "image": "./img/cat-127.webp",
+    "image2": "./img/cat-127-b.webp",
     "alt": "Catarina y tortugas",
     "inStock": true
   },
@@ -2101,7 +2102,7 @@ function mapProductRow(rawRow, idx) {
     pricePack: pricePack > 0 ? pricePack : null,
     packLabel: String(row.unidad_paquete || row.packlabel || 'Paquete').trim(),
     image: resolveProductImage(row.imagen || row.image, idx),
-    image2: String(row.imagen_2 || row.image2 || '').trim() || (String(row.id || '').trim() === 'elo-002' ? './img/cat-002-b.webp' : undefined),
+    image2: String(row.imagen_2 || row.image2 || '').trim() || ((String(row.id || '').trim() === 'elo-002' ? './img/cat-002-b.webp' : (String(row.id || '').trim() === 'elo-127' ? './img/cat-127-b.webp' : undefined))),
     alt: name,
     inStock: parseBool(row.en_stock ?? row.instock ?? row.stock, true)
   };
