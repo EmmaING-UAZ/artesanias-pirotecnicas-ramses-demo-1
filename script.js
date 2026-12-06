@@ -18,12 +18,13 @@ const STORE = {
    Pega el ID de tu hoja entre comillas en spreadsheetId para activar la edición en vivo.
    Mientras esté vacío (''), se usa el catálogo estático incluido abajo como respaldo. */
 const SHEET_CONFIG = {
-  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyU7LcOxDAnUNojChtDerlPPlbDl-kwiyqkUTbYgnr1SpQt3_EBMUTxj5c9qDNXfQaR/exec',
-  spreadsheetId: '',
+  appsScriptUrl: '',
+  spreadsheetId: '159vJLP4zxYx2AymbyFMYpb4Z0j8oql37aqSXEhHF_Vo',
+  productsGid: '524021889',
   productsSheetName: 'Productos',
   combosSheetName: 'Paquetes',
-  cacheKey: 'ramses_sheet_cache_v2',
-  cacheTtlMs: 2 * 60 * 1000
+  cacheKey: 'ramses_sheet_cache_v3',
+  cacheTtlMs: 0
 };
 
 let PRODUCTS = [
@@ -2093,13 +2094,14 @@ function mapProductRow(rawRow, idx) {
     id: String(row.id || `elo-${String(idx + 1).padStart(3, '0')}`).trim(),
     name,
     category: String(row.categoria || row.category || 'Juguetería Infantil').trim(),
-    badge: String(row.etiqueta || row.badge || 'Disponible').trim(),
-    shots: String(row.efecto || row.shots || 'Pirotecnia').trim(),
+    badge: String(row.etiqueta ?? row.badge ?? '').trim(),
+    shots: String(row.efecto ?? row.shots ?? '').trim(),
     description: String(row.descripcion || row['descripción / piezas'] || row.description || '').trim(),
     pricePiece,
     pricePack: pricePack > 0 ? pricePack : null,
     packLabel: String(row.unidad_paquete || row.packlabel || 'Paquete').trim(),
     image: resolveProductImage(row.imagen || row.image, idx),
+    image2: String(row.imagen_2 || row.image2 || '').trim() || (String(row.id || '').trim() === 'elo-002' ? './img/cat-002-b.webp' : undefined),
     alt: name,
     inStock: parseBool(row.en_stock ?? row.instock ?? row.stock, true)
   };
@@ -2145,8 +2147,9 @@ function parseAppsScriptPayload(rawText) {
   return csvRows.length ? { products: csvRows, combos: null } : null;
 }
 
-function buildSheetCsvUrl(sheetId, sheetName) {
-  return `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
+function buildSheetCsvUrl(sheetId, sheetName, gid) {
+  const base = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:csv`;
+  return gid ? `${base}&gid=${encodeURIComponent(gid)}` : `${base}&sheet=${encodeURIComponent(sheetName)}`;
 }
 
 async function loadCatalogFromSheet() {
@@ -2176,16 +2179,22 @@ async function loadCatalogFromSheet() {
       }
     } else if (sheetId) {
       const [prodRes, comboRes] = await Promise.allSettled([
-        fetch(buildSheetCsvUrl(sheetId, SHEET_CONFIG.productsSheetName), { cache: 'no-store' }),
-        fetch(buildSheetCsvUrl(sheetId, SHEET_CONFIG.combosSheetName), { cache: 'no-store' })
+        fetch(buildSheetCsvUrl(sheetId, SHEET_CONFIG.productsSheetName, SHEET_CONFIG.productsGid), { cache: 'no-store' }),
+        SHEET_CONFIG.combosSheetName
+          ? fetch(buildSheetCsvUrl(sheetId, SHEET_CONFIG.combosSheetName), { cache: 'no-store' })
+          : Promise.reject(new Error('No combos sheet'))
       ]);
       if (prodRes.status === 'fulfilled' && prodRes.value.ok) {
         const parsed = csvToObjects(await prodRes.value.text()).map(mapProductRow).filter(Boolean);
         if (parsed.length) nextProducts = parsed;
       }
       if (comboRes.status === 'fulfilled' && comboRes.value.ok) {
-        const parsed = csvToObjects(await comboRes.value.text()).map(mapComboRow).filter(Boolean);
-        if (parsed.length) nextCombos = parsed;
+        const comboObjects = csvToObjects(await comboRes.value.text());
+        const isCombosSheet = comboObjects.length > 0 && ('incluye' in comboObjects[0] || 'precio' in comboObjects[0]);
+        if (isCombosSheet) {
+          const parsed = comboObjects.map(mapComboRow).filter(Boolean);
+          if (parsed.length) nextCombos = parsed;
+        }
       }
     }
 
@@ -2222,17 +2231,17 @@ function renderProducts() {
       <div class="product-media">
         <img src="${esc(p.image)}" alt="${esc(p.alt)}" width="800" height="600" loading="lazy" decoding="async" data-img-index="0" onerror="this.onerror=null;this.src='./img/logo-ramses-emblem.webp';" />
         ${p.image2 ? `<button type="button" class="photo-switch-btn" data-action="switch-photo" data-id="${esc(p.id)}" title="Ver segunda imagen">Foto 1/2 ↻</button>` : ''}
-        <span class="tech-badge ${/falta revisar/i.test(p.badge) ? 'tech-badge--review' : ''}">${esc(p.badge)}</span>
+        ${p.badge ? `<span class="tech-badge ${/falta revisar/i.test(p.badge) ? 'tech-badge--review' : ''}">${esc(p.badge)}</span>` : ''}
         ${p.inStock ? '' : '<span class="stock-badge">Agotado</span>'}
       </div>
       <div class="product-body">
         <div>
-          <div class="product-cat">${esc(p.category)} · ${esc(p.shots)}</div>
+          <div class="product-cat">${esc(p.category)}${p.shots ? ` · ${esc(p.shots)}` : ''}</div>
           <h3 class="product-title">${esc(p.name)}</h3>
           ${p.description ? `<p class="product-desc">${esc(p.description)}</p>` : ''}
         </div>
         ${p.pricePack ? `<div class="presentation-toggle" role="group" aria-label="Presentación de ${esc(p.name)}">
-          <button type="button" class="toggle-btn ${mode === 'piece' ? 'is-selected' : ''}" data-action="mode" data-mode="piece" data-id="${esc(p.id)}" aria-pressed="${mode === 'piece'}" ${off}>Pieza</button>
+          <button type="button" class="toggle-btn ${mode === 'piece' ? 'is-selected' : ''}" data-action="mode" data-mode="piece" data-id="${esc(p.id)}" aria-pressed="${mode === 'piece'}" ${off}>${p.pricePack && p.packLabel === '2.º precio' ? 'Precio 1' : 'Pieza'}</button>
           <button type="button" class="toggle-btn ${mode === 'pack' ? 'is-selected' : ''}" data-action="mode" data-mode="pack" data-id="${esc(p.id)}" aria-pressed="${mode === 'pack'}" ${off}>${esc(p.packLabel || 'Paquete')}</button>
         </div>` : ''}
         <div class="product-footer">
