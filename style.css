@@ -2021,6 +2021,66 @@ a {
   gap: 10px;
 }
 
+.qr-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+}
+
+.qr-frame {
+  flex-shrink: 0;
+  padding: 6px;
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+.qr-img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+}
+
+.qr-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.qr-info strong {
+  font-family: var(--font-title);
+  font-size: 0.96rem;
+  color: var(--color-gold);
+}
+
+.qr-info p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.qr-dl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 150ms ease;
+}
+
+.qr-dl-link:hover {
+  color: var(--color-gold);
+}
+
 @media (max-width: 639px) {
   .product-body {
     padding: 10px;

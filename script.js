@@ -1265,7 +1265,7 @@ let PRODUCTS = [
     "id": "elo-090",
     "name": "paletas de luz",
     "category": "Juguetería Infantil",
-    "badge": "Falta revisar · Duplicado",
+    "badge": "Juguetería Infantil",
     "shots": "Pirotecnia",
     "description": "para los niños se pueden sostener",
     "pricePiece": 25,
@@ -1405,7 +1405,7 @@ let PRODUCTS = [
     "id": "elo-100",
     "name": "Paletas de Luz",
     "category": "Solo Luz",
-    "badge": "Falta revisar · Duplicado",
+    "badge": "Solo Luz",
     "shots": "Luz fría",
     "description": "Lluvia fria para niños pequeños",
     "pricePiece": 55,
@@ -1824,52 +1824,6 @@ let PRODUCTS = [
   }
 ];
 
-/* 3. PAQUETES ARMADOS (COMBOS DE 1 CLIC) */
-let COMBOS = [
-  {
-    id: 'combo-familiar',
-    name: 'Pack Familiar Infantil',
-    subtitle: 'Ideal para disfrutar en familia con juguetería de luz y piso',
-    badge: 'Solo Luz e Infantil',
-    price: 390,
-    featured: false,
-    itemsList: [
-      '1 paq. Luces de Estrellas El Universo',
-      '1 paq. Rosa de Colores',
-      '1 paq. Varitas Loco Loco',
-      '1 charola Ollitas Metálicas c/9'
-    ]
-  },
-  {
-    id: 'combo-san-pablito',
-    name: 'Pack Fiesta San Pablito',
-    subtitle: 'Combinación equilibrada entre luz, color y efectos aéreos',
-    badge: 'Más Vendido',
-    price: 720,
-    featured: true,
-    itemsList: [
-      '1 Abanico Multicolor Secuencial',
-      '1 Trabukos Jumbo',
-      '1 Volcán de Diamantina con Cracker',
-      '1 paq. Candelas Romanas Multicolor'
-    ]
-  },
-  {
-    id: 'combo-mayoreo-show',
-    name: 'Pack Gran Final RAMSES',
-    subtitle: 'Potencia aérea y surtido completo para celebraciones grandes',
-    badge: 'Alto Impacto',
-    price: 1250,
-    featured: false,
-    itemsList: [
-      '1 Super Bazuka Chihuahua',
-      '1 Vara King Cobra (URBA)',
-      '1 Flash Rojo Pyroenanos',
-      '1 Batería de Candelas Multicolor + Hormiguero 72 pzs'
-    ]
-  }
-];
-
 /* 4. ESTADO GLOBAL Y REFERENCIAS DOM */
 const CART_KEY = 'chispa_cart_v1';
 const DELIVERY_KEY = 'chispa_delivery_v1';
@@ -1911,7 +1865,6 @@ const dom = {
   catalogMoreWrap: $('catalog-more-wrap'),
   loadMoreBtn: $('load-more-btn'),
   resetFiltersBtn: $('reset-filters-btn'),
-  combosGrid: $('combos-grid'),
   openCartBtn: $('open-cart-btn'),
   closeCartBtn: $('close-cart-btn'),
   clearCartBtn: $('clear-cart-btn'),
@@ -2150,63 +2103,31 @@ async function loadCatalogFromSheet() {
       PRODUCTS = cached.products;
       renderProducts();
     }
-    if (Array.isArray(cached.combos) && cached.combos.length) {
-      COMBOS = cached.combos;
-      renderCombos();
-    }
     if (Date.now() - (cached.ts || 0) < SHEET_CONFIG.cacheTtlMs) return;
   }
 
   try {
     let nextProducts = null;
-    let nextCombos = null;
 
     if (scriptUrl) {
       const res = await fetch(scriptUrl, { cache: 'no-store' });
       if (res.ok) {
         const parsed = parseAppsScriptPayload(await res.text());
         if (parsed?.products?.length) nextProducts = parsed.products;
-        if (parsed?.combos?.length) nextCombos = parsed.combos;
       }
     } else if (sheetId) {
-      const [prodRes, comboRes] = await Promise.allSettled([
-        fetch(buildSheetCsvUrl(sheetId, SHEET_CONFIG.productsSheetName, SHEET_CONFIG.productsGid), { cache: 'no-store' }),
-        SHEET_CONFIG.combosSheetName
-          ? fetch(buildSheetCsvUrl(sheetId, SHEET_CONFIG.combosSheetName), { cache: 'no-store' })
-          : Promise.reject(new Error('No combos sheet'))
-      ]);
-      if (prodRes.status === 'fulfilled' && prodRes.value.ok) {
-        const parsed = csvToObjects(await prodRes.value.text()).map(mapProductRow).filter(Boolean);
+      const prodRes = await fetch(buildSheetCsvUrl(sheetId, SHEET_CONFIG.productsSheetName, SHEET_CONFIG.productsGid), { cache: 'no-store' });
+      if (prodRes.ok) {
+        const parsed = csvToObjects(await prodRes.text()).map(mapProductRow).filter(Boolean);
         if (parsed.length) nextProducts = parsed;
-      }
-      if (comboRes.status === 'fulfilled' && comboRes.value.ok) {
-        const comboObjects = csvToObjects(await comboRes.value.text());
-        const isCombosSheet = comboObjects.length > 0 && ('incluye' in comboObjects[0] || 'precio' in comboObjects[0]);
-        if (isCombosSheet) {
-          const parsed = comboObjects.map(mapComboRow).filter(Boolean);
-          if (parsed.length) nextCombos = parsed;
-        }
       }
     }
 
     const prevSig = catalogSignature(PRODUCTS);
-    const prevCombosJson = JSON.stringify(COMBOS);
-    let productsChanged = false;
-    let combosChanged = false;
-
     if (nextProducts && catalogSignature(nextProducts) !== prevSig) {
       PRODUCTS = nextProducts;
-      productsChanged = true;
-    }
-    if (nextCombos && JSON.stringify(nextCombos) !== prevCombosJson) {
-      COMBOS = nextCombos;
-      combosChanged = true;
-    }
-
-    if (productsChanged || combosChanged) {
-      setStore(SHEET_CONFIG.cacheKey, { ts: Date.now(), products: PRODUCTS, combos: COMBOS });
-      if (productsChanged) renderProducts();
-      if (combosChanged) renderCombos();
+      setStore(SHEET_CONFIG.cacheKey, { ts: Date.now(), products: PRODUCTS });
+      renderProducts();
     }
   } catch {
     // Mantiene respaldo local sin interrumpir la tienda
@@ -2302,23 +2223,6 @@ function setCategory(cat) {
   });
   renderProducts();
   scrollToCatalogIfNeeded();
-}
-
-/* 8. RENDERIZADO DE COMBOS */
-function renderCombos() {
-  dom.combosGrid.innerHTML = COMBOS.map((c) => `
-    <article class="combo-card ${c.featured ? 'combo-card--featured' : ''}">
-      <div class="combo-top"><span class="combo-badge">${esc(c.badge)}</span></div>
-      <div>
-        <h3 class="combo-title">${esc(c.name)}</h3>
-        <p class="combo-subtitle">${esc(c.subtitle)}</p>
-      </div>
-      <ul class="combo-items">${c.itemsList.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>
-      <div class="combo-footer">
-        <span class="combo-price">${money(c.price)}</span>
-        <button type="button" class="btn btn-primary btn-full" data-action="add-combo" data-id="${esc(c.id)}">Agregar combo al carrito</button>
-      </div>
-    </article>`).join('');
 }
 
 /* 9. CARRITO, LOCALSTORAGE Y WHATSAPP */
@@ -2535,15 +2439,6 @@ function bindEvents() {
     }
   });
 
-  dom.combosGrid.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-action="add-combo"]');
-    if (!btn) return;
-    const combo = COMBOS.find((c) => c.id === btn.dataset.id);
-    if (!combo) return;
-    addToCart({ key: `${combo.id}::combo`, id: combo.id, name: combo.name, presentation: 'combo', presentationLabel: 'Paquete armado', unitPrice: combo.price });
-    flashBtn(btn, 'Agregar combo al carrito');
-  });
-
   dom.cartItemsList.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-action]');
     if (!btn) return;
@@ -2727,7 +2622,6 @@ function initPhotoLightbox() {
 document.addEventListener('DOMContentLoaded', () => {
   hydrateStore();
   renderProducts();
-  renderCombos();
   renderCart();
   bindEvents();
   initPhotoLightbox();
