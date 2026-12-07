@@ -2586,11 +2586,150 @@ function bindEvents() {
   }
 }
 
+/* 12. VISOR LIGHTBOX CON ZOOM Y DESCARGA PARA FOTOS DEL LOCAL */
+function initPhotoLightbox() {
+  const lb = $('photo-lightbox');
+  const triggers = Array.from(document.querySelectorAll('.ref-photo-trigger'));
+  if (!lb || !triggers.length) return;
+
+  const img = $('lb-img');
+  const caption = $('lightbox-caption');
+  const counter = $('lightbox-counter');
+  const zoomLabel = $('lb-zoom-level');
+  const dlLink = $('lb-download');
+  const stage = $('lb-stage');
+
+  let index = 0;
+  let scale = 1;
+  let panX = 0;
+  let panY = 0;
+  let dragging = false;
+  let moved = false;
+  let startX = 0;
+  let startY = 0;
+  let lastTrigger = null;
+
+  const photos = triggers.map((btn) => ({
+    src: btn.dataset.full,
+    caption: btn.dataset.caption || '',
+    filename: btn.dataset.filename || 'RAMSES-Local.webp'
+  }));
+
+  function applyTransform() {
+    img.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    img.classList.toggle('is-zoomed', scale > 1);
+    if (zoomLabel) zoomLabel.textContent = `${Math.round(scale * 100)}%`;
+  }
+
+  function resetZoom() {
+    scale = 1;
+    panX = 0;
+    panY = 0;
+    applyTransform();
+  }
+
+  function setZoom(nextScale) {
+    scale = Math.min(3.5, Math.max(1, nextScale));
+    if (scale === 1) { panX = 0; panY = 0; }
+    applyTransform();
+  }
+
+  function showPhoto(i) {
+    index = (i + photos.length) % photos.length;
+    const item = photos[index];
+    resetZoom();
+    img.src = item.src;
+    img.alt = item.caption;
+    if (caption) caption.textContent = item.caption;
+    if (counter) counter.textContent = `${index + 1} / ${photos.length}`;
+    if (dlLink) {
+      dlLink.href = item.src;
+      dlLink.setAttribute('download', item.filename);
+    }
+  }
+
+  function openLightbox(i, triggerBtn) {
+    lastTrigger = triggerBtn || document.activeElement;
+    showPhoto(i);
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('lb-close')?.focus();
+  }
+
+  function closeLightbox() {
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    resetZoom();
+    if (lastTrigger?.focus) lastTrigger.focus();
+  }
+
+  triggers.forEach((btn, i) => {
+    btn.addEventListener('click', () => openLightbox(i, btn));
+  });
+
+  $('lb-close')?.addEventListener('click', closeLightbox);
+  $('lb-prev')?.addEventListener('click', () => showPhoto(index - 1));
+  $('lb-next')?.addEventListener('click', () => showPhoto(index + 1));
+  $('lb-zoom-in')?.addEventListener('click', () => setZoom(scale + 0.5));
+  $('lb-zoom-out')?.addEventListener('click', () => setZoom(scale - 0.5));
+  $('lb-zoom-reset')?.addEventListener('click', resetZoom);
+
+  stage?.addEventListener('click', (e) => {
+    if (e.target === stage) closeLightbox();
+  });
+
+  stage?.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    setZoom(scale + (e.deltaY < 0 ? 0.35 : -0.35));
+  }, { passive: false });
+
+  img.addEventListener('pointerdown', (e) => {
+    if (scale <= 1) { moved = false; return; }
+    dragging = true;
+    moved = false;
+    startX = e.clientX - panX;
+    startY = e.clientY - panY;
+    img.classList.add('is-dragging');
+    img.setPointerCapture(e.pointerId);
+  });
+
+  img.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    moved = true;
+    panX = e.clientX - startX;
+    panY = e.clientY - startY;
+    applyTransform();
+  });
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    img.classList.remove('is-dragging');
+  };
+  img.addEventListener('pointerup', endDrag);
+  img.addEventListener('pointercancel', endDrag);
+
+  img.addEventListener('click', () => {
+    if (moved) { moved = false; return; }
+    setZoom(scale > 1 ? 1 : 2);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') showPhoto(index - 1);
+    else if (e.key === 'ArrowRight') showPhoto(index + 1);
+    else if (e.key === '+' || e.key === '=') setZoom(scale + 0.5);
+    else if (e.key === '-') setZoom(scale - 0.5);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   hydrateStore();
   renderProducts();
   renderCombos();
   renderCart();
   bindEvents();
+  initPhotoLightbox();
   loadCatalogFromSheet();
 });
