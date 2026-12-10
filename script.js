@@ -23,7 +23,7 @@ const SHEET_CONFIG = {
   productsGid: '524021889',
   productsSheetName: 'Productos',
   combosSheetName: 'Paquetes',
-  cacheKey: 'ramses_sheet_cache_v4',
+  cacheKey: 'ramses_sheet_cache_v5',
   cacheTtlMs: 0
 };
 
@@ -1400,7 +1400,7 @@ let PRODUCTS = [
     "packLabel": "Paquete",
     "image": "./img/cat-090.webp",
     "alt": "paletas de luz",
-    "inStock": false
+    "inStock": true
   },
   {
     "id": "elo-100",
@@ -1535,7 +1535,7 @@ let PRODUCTS = [
     "badge": "Juguetería Infantil",
     "shots": "Pirotecnia",
     "description": "Llamar para informarte sobré el precio",
-    "pricePiece": 350,
+    "pricePiece": 0,
     "pricePack": null,
     "packLabel": "Paquete",
     "image": "./img/cat-027.webp",
