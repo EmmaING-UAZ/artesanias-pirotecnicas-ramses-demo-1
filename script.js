@@ -1058,7 +1058,7 @@ let PRODUCTS = [
     "badge": "Solo Luz",
     "shots": "12 pzas",
     "description": "Con 12 pzas",
-    "pricePiece": 23,
+    "pricePiece": 20,
     "pricePack": null,
     "packLabel": "Paquete",
     "image": "./img/cat-075.webp",
@@ -1380,7 +1380,7 @@ let PRODUCTS = [
     "badge": "Solo Luz",
     "shots": "10 pzas",
     "description": "Con 10 pzas luces de colores y craker diamantina",
-    "pricePiece": 60,
+    "pricePiece": 70,
     "pricePack": null,
     "packLabel": "Paquete",
     "image": "./img/cat-098.webp",
@@ -1518,8 +1518,8 @@ let PRODUCTS = [
     "name": "Luciérnaga de color",
     "category": "Juguetería Infantil",
     "badge": "Juguetería Infantil",
-    "shots": "Pirotecnia",
-    "description": "Colores: verde, rojo, amarillo,rosa, morado",
+    "shots": "100 pzs",
+    "description": "Efecto luz de color, bolsa con 100 piezas.",
     "pricePiece": 50,
     "pricePack": null,
     "packLabel": "Paquete",
@@ -1865,20 +1865,6 @@ let PRODUCTS = [
     "inStock": true
   },
   {
-    "id": "new-004",
-    "name": "Regalos",
-    "category": "Juguetería Infantil",
-    "badge": "Estrobo + Cracker",
-    "shots": "10 pzs",
-    "description": "Efecto estrobo con cracker y luces de color, paquete con 10 piezas.",
-    "pricePiece": 70,
-    "pricePack": null,
-    "packLabel": "Paquete",
-    "image": "./img/new-04.webp",
-    "alt": "Regalos pirotecnia 10 pzs",
-    "inStock": true
-  },
-  {
     "id": "new-005",
     "name": "Trabuco carnaval",
     "category": "Baterías / Cakes",
@@ -1963,34 +1949,6 @@ let PRODUCTS = [
     "inStock": true
   },
   {
-    "id": "new-011",
-    "name": "Trabuco de plato",
-    "category": "Baterías / Cakes",
-    "badge": "Aéreo · Cracker",
-    "shots": "10 pzs",
-    "description": "Efecto aéreo de luz con cracker y base de plato, charola con 10 piezas.",
-    "pricePiece": 35,
-    "pricePack": null,
-    "packLabel": "Paquete",
-    "image": "./img/new-11.webp",
-    "alt": "Trabuco de plato 10 pzs",
-    "inStock": true
-  },
-  {
-    "id": "new-012",
-    "name": "Olla chica",
-    "category": "Solo Luz",
-    "badge": "Fuente de luz",
-    "shots": "12 pzs",
-    "description": "Fuente luminosa multicolor para piso, charola con 12 piezas.",
-    "pricePiece": 20,
-    "pricePack": null,
-    "packLabel": "Paquete",
-    "image": "./img/new-12.webp",
-    "alt": "Olla chica fuente de luz 12 pzs",
-    "inStock": true
-  },
-  {
     "id": "new-013",
     "name": "Vara silvato",
     "category": "Trueno",
@@ -2030,20 +1988,6 @@ let PRODUCTS = [
     "packLabel": "Paquete",
     "image": "./img/new-15.webp",
     "alt": "Lluvia de estrellas 25 cajitas",
-    "inStock": true
-  },
-  {
-    "id": "new-016",
-    "name": "Rosa con craker",
-    "category": "Juguetería Infantil",
-    "badge": "Luz + Cracker",
-    "shots": "72 pzs",
-    "description": "Rosa giratoria de piso con efecto luz y cracker, paquete con 72 piezas.",
-    "pricePiece": 120,
-    "pricePack": null,
-    "packLabel": "Paquete",
-    "image": "./img/new-16.webp",
-    "alt": "Rosa con craker 72 pzs",
     "inStock": true
   },
   {
@@ -2156,20 +2100,6 @@ let PRODUCTS = [
     "packLabel": "Paquete",
     "image": "./img/new-24.webp",
     "alt": "Escupidor Harry Potter 10 pzs",
-    "inStock": true
-  },
-  {
-    "id": "new-025",
-    "name": "Luciérnagas",
-    "category": "Juguetería Infantil",
-    "badge": "Luz color",
-    "shots": "100 pzs",
-    "description": "Efecto de luz de colores ascendente, bolsa con 100 piezas.",
-    "pricePiece": 50,
-    "pricePack": null,
-    "packLabel": "Paquete",
-    "image": "./img/new-25.webp",
-    "alt": "Luciérnagas 100 pzs",
     "inStock": true
   },
   {
