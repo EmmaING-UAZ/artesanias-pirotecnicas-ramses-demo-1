@@ -23,7 +23,7 @@ const SHEET_CONFIG = {
   productsGid: '524021889',
   productsSheetName: 'Productos',
   combosSheetName: 'Paquetes',
-  cacheKey: 'ramses_sheet_cache_v5',
+  cacheKey: 'ramses_sheet_cache_v6',
   cacheTtlMs: 0
 };
 
@@ -1390,7 +1390,7 @@ let PRODUCTS = [
   },
   {
     "id": "elo-090",
-    "name": "paletas de luz",
+    "name": "Paletas de luz",
     "category": "Juguetería Infantil",
     "badge": "Juguetería Infantil",
     "shots": "Pirotecnia",
@@ -1399,7 +1399,7 @@ let PRODUCTS = [
     "pricePack": null,
     "packLabel": "Paquete",
     "image": "./img/cat-090.webp",
-    "alt": "paletas de luz",
+    "alt": "Paletas de luz",
     "inStock": true
   },
   {
@@ -1613,20 +1613,6 @@ let PRODUCTS = [
     "inStock": true
   },
   {
-    "id": "elo-022",
-    "name": "Poquebolas",
-    "category": "Juguetería Infantil",
-    "badge": "Juguetería Infantil",
-    "shots": "6 pzas",
-    "description": "Con 6 pzas",
-    "pricePiece": 35,
-    "pricePack": null,
-    "packLabel": "Paquete",
-    "image": "./img/cat-022.webp",
-    "alt": "Poquebolas",
-    "inStock": true
-  },
-  {
     "id": "elo-040",
     "name": "Pulgas de colores",
     "category": "Juguetería Infantil",
@@ -1781,20 +1767,6 @@ let PRODUCTS = [
     "inStock": true
   },
   {
-    "id": "elo-096",
-    "name": "Tamalitos",
-    "category": "Trueno",
-    "badge": "Trueno",
-    "shots": "24 pzas",
-    "description": "Con 24 pzas",
-    "pricePiece": 45,
-    "pricePack": null,
-    "packLabel": "Paquete",
-    "image": "./img/cat-096.webp",
-    "alt": "Tamalitos",
-    "inStock": true
-  },
-  {
     "id": "new-003",
     "name": "Tamalitos luminosos",
     "category": "Trueno",
@@ -1880,7 +1852,7 @@ let PRODUCTS = [
   },
   {
     "id": "elo-056",
-    "name": "Trabuco de luz en plato plato",
+    "name": "Trabuco de luz en plato",
     "category": "Baterías / Cakes",
     "badge": "Batería / Aéreo",
     "shots": "10 pzs",
@@ -1889,7 +1861,7 @@ let PRODUCTS = [
     "pricePack": null,
     "packLabel": "Paquete",
     "image": "./img/cat-056.webp",
-    "alt": "Trabuco de luz en plato plato",
+    "alt": "Trabuco de luz en plato",
     "inStock": true
   },
   {
@@ -1974,20 +1946,6 @@ let PRODUCTS = [
     "packLabel": "Paquete",
     "image": "./img/new-20.webp",
     "alt": "Vara de craker Space",
-    "inStock": true
-  },
-  {
-    "id": "elo-080",
-    "name": "Vara de silbato",
-    "category": "Trueno",
-    "badge": "Trueno",
-    "shots": "144 pzs",
-    "description": "Con 144 pzs",
-    "pricePiece": 90,
-    "pricePack": null,
-    "packLabel": "Paquete",
-    "image": "./img/cat-080.webp",
-    "alt": "Vara de silbato",
     "inStock": true
   },
   {
